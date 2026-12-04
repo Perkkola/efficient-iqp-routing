@@ -18,8 +18,8 @@ every edge meets early, and stopped as soon as the last edge is covered:
 The network ends in some permutation of the line, which commutes with the final
 Hadamard layer and is absorbed into the measurement wiring.
 
-    uv run python src/pattern_swapnet.py --verify
-    uv run python src/pattern_swapnet.py --patterns sparse rhg
+    uv run python -m swapnet.pattern_swapnet --verify
+    uv run python -m swapnet.pattern_swapnet --patterns sparse rhg
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from benchmark.compile import compile_fully_connected, count_two_qubit, rebase_p
 from benchmark.interactions import RHG_SIZES, iqp_circuit
 from benchmark.run_benchmark import RESULTS_DIR, SCALING_SIZES, load_results
 from benchmark.topologies import DEVICE_NAMES, Topology, get_topology
-from swapnet_iqp import find_path, fused_block
+from swapnet.swapnet_iqp import find_path, fused_block
 
 Pair = tuple[int, int]
 Op = tuple  # ("fused", k, a, b) | ("bare", k) | ("zz", k, a, b): positions k, k+1; logical a, b
@@ -167,11 +167,12 @@ def meet_round_table(n: int) -> np.ndarray:
 
 def anneal_labelling(edges: list[Pair], n: int, rng: np.random.Generator, iters: int = 200_000,
                      tau: float = 1.5, t0: float = 3.0, t1: float = 0.01,
-                     start: list[int] | None = None) -> list[int]:
+                     start: list[int] | None = None, fixed: dict[int, int] | None = None) -> list[int]:
     """Simulated annealing over labellings, minimising the soft maximum
     τ·ln Σ_edges exp(M[w(a)][w(b)]/τ) of the meeting rounds.  Moves exchange the
     positions of two qubits; the temperature decays geometrically from t0 to t1.
-    `start` is an initial labelling (position -> logical), random by default.
+    `start` is an initial labelling (position -> logical), random by default;
+    `fixed` pins logical qubits to positions (never moved).
     Returns the labelling as position -> logical qubit."""
     M = meet_round_table(n)
     A = np.array([a for a, _ in edges])
@@ -184,12 +185,17 @@ def anneal_labelling(edges: list[Pair], n: int, rng: np.random.Generator, iters:
     if start is not None:
         for k, q in enumerate(start):
             where[q] = k
+    pinned = set()
+    for q, k in (fixed or {}).items():          # put q at k by exchanging with the occupant
+        other = int(np.flatnonzero(where == k)[0])
+        where[other], where[q] = where[q], k
+        pinned.add(q)
     c = score(where)
     best, bc = where.copy(), c
     for it in range(iters):
         T = t0 * (t1 / t0) ** (it / iters)
         i, j = rng.integers(n, size=2)
-        if i == j:
+        if i == j or i in pinned or j in pinned:
             continue
         cand = where.copy()
         cand[i], cand[j] = cand[j], cand[i]

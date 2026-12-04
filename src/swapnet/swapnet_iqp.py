@@ -25,8 +25,8 @@ Two fully connected references are reported:
 
 Run from the repository root:
 
-    uv run python src/swapnet_iqp.py --verify
-    uv run python src/swapnet_iqp.py --topologies SC_1 SC_3 SC_4 --sizes 8 16 32
+    uv run python -m swapnet.swapnet_iqp --verify
+    uv run python -m swapnet.swapnet_iqp --topologies SC_1 SC_3 SC_4 --sizes 8 16 32
 """
 
 from __future__ import annotations

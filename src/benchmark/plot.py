@@ -76,7 +76,7 @@ SWAPNET_FILES = ("swapnet.json", "swapnet_patterns.json", "swapnet_local.json")
 
 
 def load_swapnet(results_dir: Path = RESULTS_DIR, quiet: bool = False) -> list[dict]:
-    """Records of the line swap networks (src/swapnet_iqp.py, src/pattern_swapnet.py),
+    """Records of the line swap networks (src/swapnet/swapnet_iqp.py, src/swapnet/pattern_swapnet.py),
     all sizes in one set, plus the fully connected devices from the pytket results
     (routing-free, so identical for every method).  Records without a routed depth
     (no path of that length in the device) are dropped."""
@@ -330,7 +330,7 @@ def plot_router_comparison(aggs: dict[str, dict], out: Path) -> None:
     routers = list(aggs)
     fig, axes = plt.subplots(1, 4, figsize=(15, 4))
     width = 0.8 / len(routers)
-    shades = {"pytket": "#2a78d6", "sabre": "#eb6834", "swapnet": "#1baf7a"}
+    shades = {"pytket": "#2a78d6", "sabre": "#eb6834", "swapnet": "#1baf7a", "triangle": "#8e44ad"}
     for ax, (pattern, n) in zip(axes, panels):
         names = [d for d in DEVICE_NAMES if any((pattern, n, d) in a for a in aggs.values())]
         x = np.arange(len(names))
@@ -399,6 +399,12 @@ def main(argv: list[str] | None = None) -> None:
         plot_efficiency(scaling, args.out_dir, suffix)
     aggs = {r: aggregate(load("phase", args.results_dir, r, quiet=True)) for r in ROUTERS}
     aggs["swapnet"] = aggregate([r for r in load_swapnet(args.results_dir, quiet=True) if r["n"] in (32, 90, 127)])
+    tri = args.results_dir / "triangle.json"            # the triangle-rule pair network (src/swapnet/triangle_network.py)
+    if tri.exists():
+        dfc = {(r["pattern"], r["n"], r["topology"]): r["depth_fc"] for r in load_swapnet(args.results_dir, quiet=True)}
+        tri_records = [dict(r, depth_fc=dfc.get((r["pattern"], r["n"], r["topology"]), np.nan))
+                       for r in json.loads(tri.read_text()) if r["n"] in (32, 90, 127)]
+        aggs["triangle"] = aggregate(tri_records)
     aggs = {r: a for r, a in aggs.items() if a}
     if len(aggs) > 1:
         print("fig6_router_comparison.png")

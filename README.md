@@ -23,6 +23,19 @@ src/benchmark/
   run_benchmark.py  driver producing results/phase.json and results/scaling.json (resumable)
   plot.py           figures into plots/ and results/table1.md (compared with the paper's Table I)
   paper_values.py   numbers quoted in the paper, for the comparison
+src/swapnet/
+  swapnet_iqp.py    fused odd-even swap network for the dense pattern (phase two)
+  pattern_swapnet.py  the same network, annealed labelling and truncation, for sparse / RHG
+  triangle_network.py   triangle-rule pair network: the odd-even network on pair-holding wires (2 CNOTs per ZZ)
+  pair_cover_search.py  exact minimum swaps for a dense layer on a line
+src/phase_polynomial/
+  common.py         parity matrices, F2 tracking, the free basis transform, placement, routing, depth
+  uc_routing.py     UC-gate routing (Perkkola et al.) for k=2 phase polynomials + the comparison driver
+src/utils/
+  gray_synth.py     all-to-all GraySynth (Amy, Azimzadeh, Mosca; from Qiskit)
+  aa_gray_synth.py  architecture-aware GraySynth (Meijer-van de Griend, Duncan)
+articles/           the papers this work builds on
+BACKLOG.md          routing ideas, with the status of each
 ```
 
 ## Running
@@ -34,11 +47,16 @@ uv run python -m benchmark.run_benchmark --router sabre   # Qiskit Sabre router
 uv run python -m benchmark.plot                           # figures for the pytket results
 uv run python -m benchmark.plot --router sabre            # figures for the Sabre results (_sabre suffix)
 uv run python -m benchmark.plot --router swapnet          # figures for the line swap networks (_swapnet suffix)
-uv run python src/swapnet_iqp.py --verify                 # fused swap network: correctness checks
-uv run python src/swapnet_iqp.py                          # fused swap network, dense pattern, all devices (~10 s)
-uv run python src/pair_cover_search.py --max-n 9           # exact minimum swaps for a dense layer on a line
-uv run python src/pattern_swapnet.py --verify              # sparse / RHG swap networks: correctness checks
-uv run python src/pattern_swapnet.py                       # sparse / RHG swap networks on all devices (~3 min)
+uv run python -m swapnet.swapnet_iqp --verify                 # fused swap network: correctness checks
+uv run python -m swapnet.swapnet_iqp                          # fused swap network, dense pattern, all devices (~10 s)
+uv run python -m swapnet.pair_cover_search --max-n 9           # exact minimum swaps for a dense layer on a line
+uv run python -m swapnet.pattern_swapnet --verify              # sparse / RHG swap networks: correctness checks
+uv run python -m swapnet.pattern_swapnet                       # sparse / RHG swap networks on all devices (~3 min)
+uv run python -m swapnet.triangle_network --verify             # triangle-rule pair network: correctness checks
+uv run python -m swapnet.triangle_network                      # pair network on all devices, vs the swap networks (~5 min)
+uv run python -m phase_polynomial.uc_routing --verify          # phase-polynomial methods: correctness checks
+uv run python -m phase_polynomial.uc_routing                   # phase-polynomial methods on all devices
+uv run python -m phase_polynomial.uc_routing --draw 4 --patterns dense --topologies SC_3   # draw every method's circuit (plots/pp_*.png)
 ```
 
 `run_benchmark` compiles twenty instances per configuration for the phase
@@ -127,7 +145,7 @@ D* ≈ 450, as in the paper), SC_1 dense edges just across it (2028 vs 1942,
 margin −86 at one standard deviation of ±158) and SC_3 at RHG n=90 stays
 below it (336 vs 450, the paper has it crossing); everything else agrees.
 
-## Phase two: fused swap network (`src/swapnet_iqp.py`)
+## Phase two: fused swap network (`src/swapnet/swapnet_iqp.py`)
 
 The dense pattern is routed onto a line of physical qubits (a simple path found
 in the device graph) with the odd-even transposition network. Each adjacent
@@ -156,12 +174,12 @@ the round-robin reference the routing overhead of a line is 4% (SC_1/SC_2),
 extra single-qubit layers). With it, SC_1–SC_4 all land below D* for dense
 n=32; only SC_5 stays in the simulable regime, and it does so even at its
 fully connected depth. The swap count of the network is also essentially optimal for a line:
-`src/pair_cover_search.py` shows by exact search that any sequence of adjacent
+`src/swapnet/pair_cover_search.py` shows by exact search that any sequence of adjacent
 transpositions in which every pair meets needs at least m − (n−1) swaps
 (n ≤ 9), so only the n−1 initially adjacent pairs can be had without one. The
 ideas tried for pushing below 3 CX per pair are recorded in `BACKLOG.md`.
 
-### Sparse and RHG patterns (`src/pattern_swapnet.py`)
+### Sparse and RHG patterns (`src/swapnet/pattern_swapnet.py`)
 
 For an arbitrary edge set the same line and the same odd-even network are used,
 under an initial labelling chosen by simulated annealing so that every edge
@@ -227,3 +245,119 @@ side by side against the paper's Table I. Against the paper:
   exponential and power-law extrapolations are not drawn for this set.
 * The dense and local numbers are deterministic (depth does not depend on the
   angles); sparse points average three instances, RHG one.
+
+### The triangle-rule pair network (`src/swapnet/triangle_network.py`)
+
+A wire may hold any parity of the qubits, and when two neighbouring wires hold
+x_a⊕x_b and x_b⊕x_c one CNOT turns one of them into x_a⊕x_c (the "triangle
+rule"), so a network whose wires hold pairs realises a ZZ term with one CNOT
+instead of a fused SWAP·ZZ block of three. The pair network embeds the same
+odd-even transposition network as above into pair-holding wires: take the n
+qubits plus one zero "ghost" as n+1 virtual elements and let wire k hold the
+pair of the elements at virtual positions k and k+1 (a pair with the ghost is a
+single qubit). A virtual swap of positions (k, k+1) then costs one CNOT on each
+neighbouring wire instead of a SWAP, so a round is 2 CNOT layers and ≈ n CNOTs
+instead of 3 layers and 3n/2. Every pair of qubits is virtually adjacent once,
+and its Rz is applied on the wire where it appears (delayed to just before the
+wire is next a target, which lets it share a single-qubit layer). The ghost sits
+in the middle and the initial pair state is built by two staircases of ⌈n/2⌉
+layers running inward from the ends. The labelling + truncation machinery of
+the sparse swap networks carries over unchanged (ghost pinned; CNOTs that feed
+no Rz are removed by a backward liveness pass), and the final parity basis is
+again absorbed into the measurement relabelling. `--verify` checks the output
+distribution for dense / sparse / RHG at n ≤ 8 and the embedding invariant to
+n = 64; `--layers` prints the abstract counts: 2 CNOTs per pair and ≈ 2.4n CNOT
+layers (n=32: 988 CNOTs, 77 layers, against 1488 and 96 for the swap network).
+
+Routed depth D_H (CNOTs) on the devices, swap network → pair network:
+
+| pattern, n | SC_1 | SC_2 | SC_3 | SC_4 | SC_5 |
+|---|---|---|---|---|---|
+| dense 32 | 327 → 271 (1488 → 988) | 327 → 271 | 134 → 114 | 134 → 114 | 420 → 271 |
+| sparse 32 (3 inst.) | 266 → 232 (1153 → 775) | 266 → 232 | 107 → 93 | 107 → 93 | 326 → 226 |
+| RHG 44 | 145 → 182 (790 → 564) | 145 → 182 | 56 → 58 | 56 → 58 | |
+| RHG 90 | 328 → 389 (4093 → 2784) | | 119 → 123 | | |
+
+Dense and sparse improve by 15–35 % in depth and one third in CNOT count. RHG
+gets the CNOT saving but loses 5–25 % in depth: the truncated network needs
+only ≈ n/4 rounds, and the ⌈n/2⌉-layer bootstrap, which the swap network does
+not have, then dominates. (The bootstrap is forced for pure pair states: a
+ghost leaves a wire only through a singleton neighbour, so each end of the line
+clears one wire per layer.) The pair network therefore pays off when the
+number of rounds exceeds n/2. `plots/fig6_router_comparison.png` includes it.
+
+The exact minima (nearest-neighbour CNOT layers realising every pair on a
+line: 5, 8, 10 for n = 4, 5, 6, with ≈ 1.1 CNOTs per pair) are still well below
+the pair network's 7, 10, 12 and 1.7 CNOTs per pair; the optimal schedules use
+wires holding weight-3 and -4 parities as reservoirs, which the pure pair
+embedding cannot. That gap is the remaining item in `BACKLOG.md`.
+
+## Phase three: phase-polynomial synthesis (`src/phase_polynomial/`, `src/utils/`)
+
+The diagonal layer is the phase polynomial f(x) = Σ θ_ab (x_a ⊕ x_b), one parity
+per edge, so it can be synthesised as a CNOT+Rz parity network instead of being
+routed gate by gate. Two facts specific to IQP are used by every method here
+and checked numerically (`uc_routing.py --verify`): the basis transform the
+CNOTs leave behind is free, because a CNOT circuit in front of the final
+Hadamard layer is a CNOT circuit behind it, i.e. an F2-linear relabelling of
+the measured bits (`y = Aᵀ y'`), so every network stops at its last Rz; and if
+routing parks data on qubits outside the initial layout, those qubits are
+Hadamard-ed and measured too, the extra bits splitting each probability
+evenly. Four methods (`uc_routing.py`):
+
+* `gray+sabre`, `gray+pytket`: the all-to-all GraySynth (`utils/gray_synth.py`),
+  stopped at its last Rz and routed by Sabre or pytket;
+* `aa_gray`: the architecture-aware GraySynth of Meijer-van de Griend and
+  Duncan (`utils/aa_gray_synth.py`) on a placement chosen by pairwise distance;
+* `uc`: the UC-gate routing of Perkkola, Meijer-van de Griend and Nurminen
+  adapted to k=2: placement by pairwise distance, brackets (the star of the
+  wire with the most remaining terms), terms ordered closest-first, a swap test
+  that moves the target towards its partners, and long-range CNOT ladders
+  (4k−4 CNOTs) tracked on the parity matrix so that a ladder stops as soon as
+  its column is realised (the "leg" heuristic).
+
+`results/phase_polynomial.json` holds all records. Depth at n=32 (CX count in
+parentheses), best phase-polynomial method against the swap network:
+
+| dense n=32 | SC_1 | SC_2 | SC_3 | SC_4 | SC_5 |
+|---|---|---|---|---|---|
+| swap network | **327** (1488) | **327** (1488) | **134** (1488) | **134** (1488) | **420** (1488) |
+| gray+sabre | 1300 (1384) | 1570 (1606) | 648 (2227) | 561 (1657) | 2118 (1963) |
+| aa_gray | 5779 (6453) | 6903 (8082) | 2013 (9067) | 1842 (8135) | 6341 (9805) |
+| uc | 12971 (5404) | 27568 (13686) | 10467 (16636) | 7503 (11354) | 28777 (16483) |
+| pytket / Sabre | 1833 / 1951 | 3358 / 2226 | 444 / 681 | 933 / 741 | 3216 / 2418 |
+
+| sparse n=32 | SC_1 | SC_2 | SC_3 | SC_4 | SC_5 |
+|---|---|---|---|---|---|
+| swap network | **266** | **266** | **107** | **107** | **326** |
+| aa_gray | 2277 | 2416 | 761 | 719 | 2512 |
+| gray+sabre | 2246 | 2623 | 1075 | 835 | 3345 |
+| uc | 4581 | 6809 | 3752 | 2137 | 7706 |
+| pytket / Sabre | 1331 / 1132 | 1481 / 1237 | 659 / 496 | 554 / 425 | 1734 / 1456 |
+
+| RHG | SC_1 n=44 | SC_4 n=44 | SC_3 n=44 | SC_1 n=90 | SC_3 n=90 | SC_3 n=127 |
+|---|---|---|---|---|---|---|
+| swap network | **145** | **56** | **56** | **328** | **119** | — |
+| uc | 232 | 88 | 308 | 471 | 778 | 1888 |
+| aa_gray | 521 | 157 | 156 | 1163 | 456 | 674 |
+| gray+sabre | 2597 | 897 | 1238 | 8009 | 3587 | 6994 |
+| pytket / Sabre | 476 / 325 | 195 / 146 | 196 / 184 | 689 / 759 | 638 / 350 | 892 / 516 |
+
+The swap network wins on every pattern and device where a line fits, and the
+phase-polynomial methods only beat the baseline routers at small n (≤ 10) and
+on RHG, where `uc` is the best of them on the lattice-like devices and
+`aa_gray` on heavy-hex. RHG n=127 does not fit on a line in SC_3, and there
+`aa_gray` (674) is the best architecture-aware result but still above D* ≈ 450.
+Why GraySynth loses: on an all-to-all graph it is exactly optimal for the dense
+pattern, one CNOT per parity (496 for n=32; 2.8 per parity for the 40% graphs),
+but routing that network multiplies the count by 4–5, whereas the swap
+network pays 3 CX per pair with all movement built in. `aa_gray` and `uc` avoid
+swaps and pay for every parity with ladders or neighbour-clearing instead,
+which costs more than moving the qubits. An exact search for the smallest
+number of nearest-neighbour CNOT layers realising every pair parity on a line
+gives 5, 8 and 10 layers for n = 4, 5, 6 (about 2n−2, with 1.3 CNOTs per
+pair), against 3n CX layers for the swap network; the optimal schedules are
+built from wires holding pairs that share a qubit with a neighbour, so that
+(x_a⊕x_b) ⊕ (x_b⊕x_c) = x_a⊕x_c, with one many-body wire as a reservoir.
+None of the heuristics above comes close to that structure; it is the open
+item in `BACKLOG.md`.

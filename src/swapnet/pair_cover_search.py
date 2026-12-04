@@ -14,7 +14,7 @@ pairs that have met, which always contains the n−1 adjacent pairs.  A swap at
 positions k and k+1.  The reachable space has at most 2^(m−n+1) states, which a
 vectorised BFS handles exactly for n ≤ 9.
 
-    uv run python src/pair_cover_search.py --max-n 8
+    uv run python -m swapnet.pair_cover_search --max-n 8
 """
 
 from __future__ import annotations
