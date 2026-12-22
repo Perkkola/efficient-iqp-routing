@@ -1,0 +1,362 @@
+[
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "variant": "right first",
+  "rounds": 6,
+  "layers": 20,
+  "cx": 99,
+  "best_chain": [
+   20,
+   99
+  ],
+  "median_chain": [
+   20,
+   107
+  ],
+  "worst_chain": [
+   22,
+   115
+  ],
+  "SC_1": [
+   81,
+   99
+  ],
+  "SC_3": [
+   30,
+   99
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "variant": "alternating",
+  "rounds": 6,
+  "layers": 20,
+  "cx": 98,
+  "best_chain": [
+   20,
+   98
+  ],
+  "median_chain": [
+   20,
+   106
+  ],
+  "worst_chain": [
+   20,
+   111
+  ],
+  "SC_1": [
+   81,
+   98
+  ],
+  "SC_3": [
+   29,
+   98
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "variant": "right first",
+  "rounds": 8,
+  "layers": 37,
+  "cx": 339,
+  "best_chain": [
+   37,
+   339
+  ],
+  "median_chain": [
+   41,
+   401
+  ],
+  "worst_chain": [
+   49,
+   550
+  ],
+  "SC_1": [
+   134,
+   339
+  ],
+  "SC_3": [
+   47,
+   337
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "variant": "alternating",
+  "rounds": 7,
+  "layers": 35,
+  "cx": 299,
+  "best_chain": [
+   35,
+   299
+  ],
+  "median_chain": [
+   37,
+   334
+  ],
+  "worst_chain": [
+   39,
+   375
+  ],
+  "SC_1": [
+   128,
+   299
+  ],
+  "SC_3": [
+   45,
+   299
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "variant": "right first",
+  "rounds": 19,
+  "layers": 82,
+  "cx": 1626,
+  "best_chain": [
+   82,
+   1626
+  ],
+  "median_chain": [
+   112,
+   2828
+  ],
+  "worst_chain": [
+   120,
+   3234
+  ],
+  "SC_1": [
+   293,
+   1626
+  ],
+  "SC_3": [
+   93,
+   1626
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "variant": "alternating",
+  "rounds": 19,
+  "layers": 82,
+  "cx": 1636,
+  "best_chain": [
+   82,
+   1636
+  ],
+  "median_chain": [
+   86,
+   1829
+  ],
+  "worst_chain": [
+   94,
+   2156
+  ],
+  "SC_1": [
+   293,
+   1636
+  ],
+  "SC_3": [
+   95,
+   1636
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "variant": "right first",
+  "rounds": 24,
+  "layers": 63,
+  "cx": 750,
+  "best_chain": [
+   63,
+   750
+  ],
+  "median_chain": [
+   65,
+   772
+  ],
+  "worst_chain": [
+   65,
+   790
+  ],
+  "SC_1": [
+   219,
+   750
+  ],
+  "SC_3": [
+   89,
+   750
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "variant": "alternating",
+  "rounds": 24,
+  "layers": 63,
+  "cx": 740,
+  "best_chain": [
+   63,
+   740
+  ],
+  "median_chain": [
+   63,
+   758
+  ],
+  "worst_chain": [
+   65,
+   790
+  ],
+  "SC_1": [
+   246,
+   740
+  ],
+  "SC_3": [
+   89,
+   738
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "variant": "right first",
+  "rounds": 25,
+  "layers": 65,
+  "cx": 778,
+  "best_chain": [
+   65,
+   778
+  ],
+  "median_chain": [
+   67,
+   816
+  ],
+  "worst_chain": [
+   69,
+   841
+  ],
+  "SC_1": [
+   231,
+   778
+  ],
+  "SC_3": [
+   93,
+   778
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "variant": "alternating",
+  "rounds": 25,
+  "layers": 65,
+  "cx": 783,
+  "best_chain": [
+   65,
+   783
+  ],
+  "median_chain": [
+   67,
+   804
+  ],
+  "worst_chain": [
+   67,
+   827
+  ],
+  "SC_1": [
+   254,
+   783
+  ],
+  "SC_3": [
+   91,
+   783
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "variant": "right first",
+  "rounds": 25,
+  "layers": 65,
+  "cx": 782,
+  "best_chain": [
+   65,
+   782
+  ],
+  "median_chain": [
+   67,
+   807
+  ],
+  "worst_chain": [
+   67,
+   819
+  ],
+  "SC_1": [
+   235,
+   782
+  ],
+  "SC_3": [
+   92,
+   782
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "variant": "alternating",
+  "rounds": 25,
+  "layers": 65,
+  "cx": 771,
+  "best_chain": [
+   65,
+   771
+  ],
+  "median_chain": [
+   65,
+   784
+  ],
+  "worst_chain": [
+   67,
+   819
+  ],
+  "SC_1": [
+   254,
+   771
+  ],
+  "SC_3": [
+   94,
+   771
+  ]
+ }
+]

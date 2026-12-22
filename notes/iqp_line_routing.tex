@@ -1,0 +1,999 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\tikzset{
+  gate/.style={draw, fill=white, rounded corners=1pt, inner sep=1.5pt,
+               minimum height=4.2mm, minimum width=6.2mm, font=\scriptsize},
+  lab/.style={font=\scriptsize},
+  cont/.style={font=\scriptsize, text=blue!60!black},
+  new/.style={font=\scriptsize\bfseries, text=red!75!black},
+}
+
+\newcommand{\cx}{\textsc{cnot}}
+\newcommand{\rz}{R_z}
+
+\title{Routing IQP circuits on a line:\\ the fused swap network and the pair network}
+\author{Frans Perkkola}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Setting}
+
+An IQP circuit on $n$ qubits is a layer of Hadamards, a diagonal block $D$, and
+a second layer of Hadamards followed by measurement. We consider two-body blocks
+\[
+  D \;=\; \prod_{(a,b)\in E} ZZ_{ab}(\theta_{ab}),
+  \qquad ZZ_{ab}(\theta) = e^{-i\frac{\theta}{2} Z_a Z_b},
+\]
+where the \emph{interaction pattern} $E$ is a set of qubit pairs: all pairs
+(dense), a random subset (sparse), or a lattice. On hardware with limited
+connectivity the two qubits of a term are usually not neighbours, and a general
+purpose compiler inserts SWAP gates to bring them together. Placidi et
+al.~\cite{placidi} show that this inflates the depth of dense and sparse IQP
+circuits by a factor of four to eleven on current superconducting layouts,
+which is enough to push them into the regime where noisy circuits can be
+simulated classically.
+
+This note describes two hand-built schedules that avoid most of that overhead.
+Both use only a \emph{line} of $n$ qubits (a simple path in the device graph),
+and both rely on two properties of IQP circuits:
+\begin{enumerate}
+  \item All terms of $D$ commute, so they can be applied in any order.
+  \item The schedule does not need to end in the original basis. Suppose it
+        implements $L\,D$ instead of $D$, where $L$ is a circuit of {\cx}s
+        acting as $L|x\rangle = |Ax\rangle$ with $A$ an invertible matrix over
+        $\mathbb{F}_2$. Since $H^{\otimes n} L\, H^{\otimes n}$ is again a
+        {\cx} circuit, with matrix $A^{-T}$, a measured bit string $y'$ is
+        mapped to a sample of the intended circuit by the classical
+        relabelling $y = A^{T} y'$. A leftover permutation of the qubits is
+        the special case where $A$ is a permutation matrix.
+\end{enumerate}
+A third property, that the schedule does not need to \emph{start} in the
+original basis either, is the subject of Section~\ref{sec:free}.
+
+\section{The fused swap network}
+
+On a line, the odd--even transposition network swaps the qubits at positions
+$(0,1),(2,3),\dots$ in odd rounds and $(1,2),(3,4),\dots$ in even rounds. After
+$n$ rounds the order of the qubits is reversed, and every pair of qubits has
+been swapped with each other exactly once. This is the linear swap network
+known from fermionic simulation and QAOA~\cite{kivlichan,ogorman}.
+
+Each swap is the one moment at which a given pair is adjacent, so the pair's
+$ZZ$ rotation is applied there. The two gates together cost three {\cx}s
+instead of five, because the last {\cx} of the $ZZ$ cancels the first {\cx} of
+the SWAP (Figure~\ref{fig:fused}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw (0.00,0.00) -- (2.60,0.00);
+  \draw (3.60,0.00) -- (7.00,0.00);
+  \draw (0.00,-0.90) -- (2.60,-0.90);
+  \draw (3.60,-0.90) -- (7.00,-0.90);
+  \node[lab] at (-0.25,0.00) {$a$};
+  \node[lab] at (-0.25,-0.90) {$b$};
+  \draw[fill=white, rounded corners=1pt] (0.40,-1.15) rectangle (1.40,0.25);
+  \node[font=\scriptsize] at (0.90,-0.45) {$ZZ(\theta)$};
+  \draw (2.00,0.00) -- (2.00,-0.90);
+  \draw (1.90,-0.10) -- (2.10,0.10);
+  \draw (1.90,0.10) -- (2.10,-0.10);
+  \draw (1.90,-1.00) -- (2.10,-0.80);
+  \draw (1.90,-0.80) -- (2.10,-1.00);
+  \node[lab] at (3.10,-0.45) {$=$};
+  \draw (4.10,0.00) -- (4.10,-1.05);
+  \fill (4.10,0.00) circle (0.07);
+  \draw (4.10,-0.90) circle (0.15);
+  \node[gate, minimum width=0.90cm] at (4.90,-0.90) {$R_z(\theta)$};
+  \draw (5.70,-0.90) -- (5.70,0.15);
+  \fill (5.70,-0.90) circle (0.07);
+  \draw (5.70,0.00) circle (0.15);
+  \draw (6.40,0.00) -- (6.40,-1.05);
+  \fill (6.40,0.00) circle (0.07);
+  \draw (6.40,-0.90) circle (0.15);
+  \node[lab] at (7.25,0.00) {$b$};
+  \node[lab] at (7.25,-0.90) {$a$};
+\end{tikzpicture}
+\caption{The fused block: a $ZZ$ rotation followed by a SWAP costs three
+{\cx}s and one $\rz$.}
+\label{fig:fused}
+\end{figure}
+
+Figure~\ref{fig:swapnet} shows the complete network for four qubits. A dense
+layer costs $3\binom{n}{2}$ {\cx}s in $3n$ {\cx} layers. The final reversal of
+the line is absorbed into the measurement wiring.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw (0.00,0.00) -- (10.85,0.00);
+  \draw (0.00,-0.90) -- (10.85,-0.90);
+  \draw (0.00,-1.80) -- (10.85,-1.80);
+  \draw (0.00,-2.70) -- (10.85,-2.70);
+  \node[lab] at (-0.30,0.00) {$q_0$};
+  \node[lab] at (-0.30,-0.90) {$q_1$};
+  \node[lab] at (-0.30,-1.80) {$q_2$};
+  \node[lab] at (-0.30,-2.70) {$q_3$};
+  \node[lab] at (1.45,0.75) {round 1};
+  \draw (0.50,0.00) -- (0.50,-1.05);
+  \fill (0.50,0.00) circle (0.07);
+  \draw (0.50,-0.90) circle (0.15);
+  \node[gate] at (1.10,-0.90) {$\theta_{01}$};
+  \draw (1.70,-0.90) -- (1.70,0.15);
+  \fill (1.70,-0.90) circle (0.07);
+  \draw (1.70,0.00) circle (0.15);
+  \draw (2.20,0.00) -- (2.20,-1.05);
+  \fill (2.20,0.00) circle (0.07);
+  \draw (2.20,-0.90) circle (0.15);
+  \draw (0.50,-1.80) -- (0.50,-2.85);
+  \fill (0.50,-1.80) circle (0.07);
+  \draw (0.50,-2.70) circle (0.15);
+  \node[gate] at (1.10,-2.70) {$\theta_{23}$};
+  \draw (1.70,-2.70) -- (1.70,-1.65);
+  \fill (1.70,-2.70) circle (0.07);
+  \draw (1.70,-1.80) circle (0.15);
+  \draw (2.20,-1.80) -- (2.20,-2.85);
+  \fill (2.20,-1.80) circle (0.07);
+  \draw (2.20,-2.70) circle (0.15);
+  \node[cont] at (2.58,0.20) {$1$};
+  \node[cont] at (2.58,-0.70) {$0$};
+  \node[cont] at (2.58,-1.60) {$3$};
+  \node[cont] at (2.58,-2.50) {$2$};
+  \draw[gray, dashed] (2.80,0.45) -- (2.80,-3.05);
+  \node[lab] at (4.00,0.75) {round 2};
+  \draw (3.05,-0.90) -- (3.05,-1.95);
+  \fill (3.05,-0.90) circle (0.07);
+  \draw (3.05,-1.80) circle (0.15);
+  \node[gate] at (3.65,-1.80) {$\theta_{03}$};
+  \draw (4.25,-1.80) -- (4.25,-0.75);
+  \fill (4.25,-1.80) circle (0.07);
+  \draw (4.25,-0.90) circle (0.15);
+  \draw (4.75,-0.90) -- (4.75,-1.95);
+  \fill (4.75,-0.90) circle (0.07);
+  \draw (4.75,-1.80) circle (0.15);
+  \node[cont] at (5.13,0.20) {$1$};
+  \node[cont] at (5.13,-0.70) {$3$};
+  \node[cont] at (5.13,-1.60) {$0$};
+  \node[cont] at (5.13,-2.50) {$2$};
+  \draw[gray, dashed] (5.35,0.45) -- (5.35,-3.05);
+  \node[lab] at (6.55,0.75) {round 3};
+  \draw (5.60,0.00) -- (5.60,-1.05);
+  \fill (5.60,0.00) circle (0.07);
+  \draw (5.60,-0.90) circle (0.15);
+  \node[gate] at (6.20,-0.90) {$\theta_{13}$};
+  \draw (6.80,-0.90) -- (6.80,0.15);
+  \fill (6.80,-0.90) circle (0.07);
+  \draw (6.80,0.00) circle (0.15);
+  \draw (7.30,0.00) -- (7.30,-1.05);
+  \fill (7.30,0.00) circle (0.07);
+  \draw (7.30,-0.90) circle (0.15);
+  \draw (5.60,-1.80) -- (5.60,-2.85);
+  \fill (5.60,-1.80) circle (0.07);
+  \draw (5.60,-2.70) circle (0.15);
+  \node[gate] at (6.20,-2.70) {$\theta_{02}$};
+  \draw (6.80,-2.70) -- (6.80,-1.65);
+  \fill (6.80,-2.70) circle (0.07);
+  \draw (6.80,-1.80) circle (0.15);
+  \draw (7.30,-1.80) -- (7.30,-2.85);
+  \fill (7.30,-1.80) circle (0.07);
+  \draw (7.30,-2.70) circle (0.15);
+  \node[cont] at (7.68,0.20) {$3$};
+  \node[cont] at (7.68,-0.70) {$1$};
+  \node[cont] at (7.68,-1.60) {$2$};
+  \node[cont] at (7.68,-2.50) {$0$};
+  \draw[gray, dashed] (7.90,0.45) -- (7.90,-3.05);
+  \node[lab] at (9.10,0.75) {round 4};
+  \draw (8.15,-0.90) -- (8.15,-1.95);
+  \fill (8.15,-0.90) circle (0.07);
+  \draw (8.15,-1.80) circle (0.15);
+  \node[gate] at (8.75,-1.80) {$\theta_{12}$};
+  \draw (9.35,-1.80) -- (9.35,-0.75);
+  \fill (9.35,-1.80) circle (0.07);
+  \draw (9.35,-0.90) circle (0.15);
+  \draw (9.85,-0.90) -- (9.85,-1.95);
+  \fill (9.85,-0.90) circle (0.07);
+  \draw (9.85,-1.80) circle (0.15);
+  \node[cont] at (10.23,0.20) {$3$};
+  \node[cont] at (10.23,-0.70) {$2$};
+  \node[cont] at (10.23,-1.60) {$1$};
+  \node[cont] at (10.23,-2.50) {$0$};
+\end{tikzpicture}
+\caption{Fused swap network for a dense pattern on four qubits: 6 pairs,
+18 {\cx}s, 12 {\cx} layers. The blue numbers give the logical qubit on each
+wire after every round; a box $\theta_{ab}$ is the gate $\rz(\theta_{ab})$ of
+the pair $(a,b)$. Hadamard layers and measurements are omitted.}
+\label{fig:swapnet}
+\end{figure}
+
+\section{The pair network}
+
+The swap network moves qubits. The pair network moves \emph{parities} instead.
+A {\cx} with control $c$ and target $t$ replaces the content of wire $t$ by the
+XOR of the two wires, so after some {\cx}s every wire holds a parity of the
+input bits. The rotation $ZZ_{ab}(\theta)$ is simply $\rz(\theta)$ on a wire
+that holds $x_a \oplus x_b$. The key step is the \emph{triangle rule}: if two
+neighbouring wires hold pairs that share a qubit, one {\cx} produces a third
+pair,
+\[
+  (x_a \oplus x_b) \oplus (x_b \oplus x_c) \;=\; x_a \oplus x_c .
+\]
+A new pair therefore costs one {\cx}, where the fused block needs three.
+
+The pair network organises this with the same odd--even schedule as before.
+\begin{itemize}
+  \item Take $n+1$ \emph{virtual} tokens in a row: the $n$ qubits and one
+        ``ghost'' $\ast$ that stands for the constant $0$.
+  \item Wire $k$ holds the XOR of the tokens at virtual positions $k$ and
+        $k+1$. A pair with the ghost is a single qubit.
+  \item Swapping the tokens at positions $k$ and $k+1$ leaves wire $k$
+        unchanged. Wire $k-1$ must change from
+        $\{v_{k-1},v_k\}$ to $\{v_{k-1},v_{k+1}\}$, which is one {\cx} from
+        wire $k$ by the triangle rule, and likewise wire $k+1$.
+\end{itemize}
+A virtual swap thus costs two {\cx}s (one at the ends of the line), and each of
+them creates a pair that has just become adjacent in the virtual row. Running
+the odd--even network on the virtual tokens makes every pair of qubits
+adjacent once, so every pair appears on some wire, where its $\rz$ is applied.
+A round takes two {\cx} layers: first all {\cx}s pointing right, then all
+pointing left.
+
+The wires start with single qubits, not pairs. With the ghost in the middle,
+the initial pair state is prepared by two staircases of {\cx}s that run inward
+from the two ends of the line and take $\lceil n/2 \rceil$ layers (the
+``bootstrap''). Figure~\ref{fig:pairnet} shows the four-qubit network.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw (0.00,0.00) -- (12.90,0.00);
+  \draw (0.00,-0.90) -- (12.90,-0.90);
+  \draw (0.00,-1.80) -- (12.90,-1.80);
+  \draw (0.00,-2.70) -- (12.90,-2.70);
+  \node[lab] at (-0.30,0.00) {$q_0$};
+  \node[cont] at (0.30,0.20) {$0$};
+  \node[lab] at (-0.30,-0.90) {$q_1$};
+  \node[cont] at (0.30,-0.70) {$1$};
+  \node[lab] at (-0.30,-1.80) {$q_2$};
+  \node[cont] at (0.30,-1.60) {$2$};
+  \node[lab] at (-0.30,-2.70) {$q_3$};
+  \node[cont] at (0.30,-2.50) {$3$};
+  \node[lab] at (1.40,0.75) {bootstrap};
+  \draw (0.75,-0.90) -- (0.75,0.15);
+  \fill (0.75,-0.90) circle (0.07);
+  \draw (0.75,0.00) circle (0.15);
+  \node[gate] at (1.30,0.00) {$\theta_{01}$};
+  \draw (0.75,-1.80) -- (0.75,-2.85);
+  \fill (0.75,-1.80) circle (0.07);
+  \draw (0.75,-2.70) circle (0.15);
+  \node[gate] at (1.30,-2.70) {$\theta_{23}$};
+  \node[new] at (1.93,0.20) {$01$};
+  \node[cont] at (1.93,-0.70) {$1$};
+  \node[cont] at (1.93,-1.60) {$2$};
+  \node[new] at (1.93,-2.50) {$23$};
+  \draw[gray, dashed] (2.20,0.45) -- (2.20,-3.05);
+  \node[lab] at (4.00,0.75) {round 1};
+  \draw (2.50,0.00) -- (2.50,-1.05);
+  \fill (2.50,0.00) circle (0.07);
+  \draw (2.50,-0.90) circle (0.15);
+  \draw (2.50,-1.80) -- (2.50,-2.85);
+  \fill (2.50,-1.80) circle (0.07);
+  \draw (2.50,-2.70) circle (0.15);
+  \node[cont] at (3.68,0.20) {$01$};
+  \node[cont] at (3.68,-0.70) {$0$};
+  \node[cont] at (3.68,-1.60) {$2$};
+  \node[cont] at (3.68,-2.50) {$3$};
+  \draw[gray, dotted] (3.95,0.45) -- (3.95,-3.05);
+  \draw (4.25,-1.80) -- (4.25,-0.75);
+  \fill (4.25,-1.80) circle (0.07);
+  \draw (4.25,-0.90) circle (0.15);
+  \node[gate] at (4.80,-0.90) {$\theta_{02}$};
+  \node[cont] at (5.43,0.20) {$01$};
+  \node[new] at (5.43,-0.70) {$02$};
+  \node[cont] at (5.43,-1.60) {$2$};
+  \node[cont] at (5.43,-2.50) {$3$};
+  \draw[gray, dashed] (5.70,0.45) -- (5.70,-3.05);
+  \node[lab] at (7.50,0.75) {round 2};
+  \draw (6.00,-0.90) -- (6.00,-1.95);
+  \fill (6.00,-0.90) circle (0.07);
+  \draw (6.00,-1.80) circle (0.15);
+  \node[cont] at (7.18,0.20) {$01$};
+  \node[cont] at (7.18,-0.70) {$02$};
+  \node[cont] at (7.18,-1.60) {$0$};
+  \node[cont] at (7.18,-2.50) {$3$};
+  \draw[gray, dotted] (7.45,0.45) -- (7.45,-3.05);
+  \draw (7.75,-0.90) -- (7.75,0.15);
+  \fill (7.75,-0.90) circle (0.07);
+  \draw (7.75,0.00) circle (0.15);
+  \node[gate] at (8.30,0.00) {$\theta_{12}$};
+  \draw (7.75,-2.70) -- (7.75,-1.65);
+  \fill (7.75,-2.70) circle (0.07);
+  \draw (7.75,-1.80) circle (0.15);
+  \node[gate] at (8.30,-1.80) {$\theta_{03}$};
+  \node[new] at (8.93,0.20) {$12$};
+  \node[cont] at (8.93,-0.70) {$02$};
+  \node[new] at (8.93,-1.60) {$03$};
+  \node[cont] at (8.93,-2.50) {$3$};
+  \draw[gray, dashed] (9.20,0.45) -- (9.20,-3.05);
+  \node[lab] at (11.00,0.75) {round 3};
+  \draw (9.50,0.00) -- (9.50,-1.05);
+  \fill (9.50,0.00) circle (0.07);
+  \draw (9.50,-0.90) circle (0.15);
+  \node[cont] at (10.68,0.20) {$12$};
+  \node[cont] at (10.68,-0.70) {$01$};
+  \node[cont] at (10.68,-1.60) {$03$};
+  \node[cont] at (10.68,-2.50) {$3$};
+  \draw[gray, dotted] (10.95,0.45) -- (10.95,-3.05);
+  \draw (11.25,-1.80) -- (11.25,-0.75);
+  \fill (11.25,-1.80) circle (0.07);
+  \draw (11.25,-0.90) circle (0.15);
+  \node[gate] at (11.80,-0.90) {$\theta_{13}$};
+  \node[cont] at (12.43,0.20) {$12$};
+  \node[new] at (12.43,-0.70) {$13$};
+  \node[cont] at (12.43,-1.60) {$03$};
+  \node[cont] at (12.43,-2.50) {$3$};
+\end{tikzpicture}
+\caption{Pair network for a dense pattern on four qubits, with the virtual row
+$(0,1,\ast,2,3)$: 6 pairs, 10 {\cx}s, 7 {\cx} layers. The labels give the
+content of each wire after every layer, where $02$ stands for
+$x_0\oplus x_2$. A red label marks a pair that appears for the first time and
+receives its $\rz$. Dashed lines separate the rounds, dotted lines the two
+layers of a round. The final contents $(12,\,13,\,03,\,3)$ are undone
+classically after the measurement.}
+\label{fig:pairnet}
+\end{figure}
+
+\paragraph{Cost.} For a dense pattern the pair network uses about two {\cx}s
+per pair and about $2.4\,n$ {\cx} layers:
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{swap network} & \multicolumn{2}{c}{pair network} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$n$ & {\cx}s & layers & {\cx}s & layers \\
+\midrule
+4  & 18   & 12 & 10  & 7  \\
+8  & 84   & 24 & 49  & 17 \\
+16 & 360  & 48 & 236 & 37 \\
+32 & 1488 & 96 & 988 & 77 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Distance to the optimum.} Exhaustive search over nearest-neighbour
+{\cx} circuits on a line gives the true minima for small $n$. The minimum
+{\cx} count is $6, 10, 16, 24, 32$ for $n = 4,\dots,8$ (pair network:
+$10, 17, 25, 35, 49$), and at least $43$ for $n=9$. The minimum number of
+{\cx} layers is $5, 8, 10, 14$ for $n=4,\dots,7$ (pair
+network: $7, 10, 12, 15$). At these sizes the pair network is therefore within one or two layers of the
+best possible depth, but it uses up to 50\,\% more {\cx}s than the minimum.
+
+\section{The start is free}
+\label{sec:free}
+
+The bootstrap is the weak point of the pair network. It is a fifth of the
+depth of a dense network, and up to half of a network that is cut short.
+For an IQP circuit it does not have to be run at all.
+
+The diagonal block acts on $|{+}\rangle^{\otimes n}$. A {\cx} whose target is
+still in $|{+}\rangle$, untouched since its Hadamard, acts as the identity
+whatever the control holds: it applies $X$ to the target, and
+$X|{+}\rangle = |{+}\rangle$. Such a {\cx} can be deleted. Only its bookkeeping
+remains: the wire is \emph{declared} to hold the parity that the {\cx} would
+have given it. Every {\cx} of the bootstrap has a fresh target, so the whole
+bootstrap disappears and the wires simply start with the pairs of the virtual
+row. This mirrors property~2 of Section~1: the labelling of the wires is free
+at the end because of the measurement, and free at the start because of the
+input state. The rule is applied as a pass over the finished circuit. A wire
+counts as fresh until it receives an $\rz$ or acts as the control of a {\cx}
+that is kept, and a {\cx} onto a fresh wire is dropped. For a sparse pattern
+this also removes the first {\cx}s onto wires whose starting pair is not a
+term. Figure~\ref{fig:free} shows four qubits; the ghost can now sit at the
+end of the row, since its place in the middle only served the bootstrap.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw (0.00,-0.00) -- (6.90,-0.00);
+  \draw (0.00,-0.90) -- (6.90,-0.90);
+  \draw (0.00,-1.80) -- (6.90,-1.80);
+  \draw (0.00,-2.70) -- (6.90,-2.70);
+  \node[lab] at (-0.30,-0.00) {$q_0$};
+  \node[gate] at (0.55,-0.00) {$\theta_{01}$};
+  \node[new] at (1.20,0.20) {$01$};
+  \node[lab] at (-0.30,-0.90) {$q_1$};
+  \node[gate] at (0.55,-0.90) {$\theta_{12}$};
+  \node[new] at (1.20,-0.70) {$12$};
+  \node[lab] at (-0.30,-1.80) {$q_2$};
+  \node[gate] at (0.55,-1.80) {$\theta_{23}$};
+  \node[new] at (1.20,-1.60) {$23$};
+  \node[lab] at (-0.30,-2.70) {$q_3$};
+  \node[cont] at (1.20,-2.50) {$3$};
+  \draw[gray, dashed] (1.45,0.45) -- (1.45,-3.05);
+  \draw (1.75,-0.00) -- (1.75,-1.05);
+  \fill (1.75,-0.00) circle (0.07);
+  \draw (1.75,-0.90) circle (0.15);
+  \node[gate] at (2.30,-0.90) {$\theta_{02}$};
+  \node[cont] at (2.93,0.20) {$01$};
+  \node[new] at (2.93,-0.70) {$02$};
+  \node[cont] at (2.93,-1.60) {$23$};
+  \node[cont] at (2.93,-2.50) {$3$};
+  \draw[gray, dotted] (3.20,0.45) -- (3.20,-3.05);
+  \draw (3.50,-1.80) -- (3.50,-0.75);
+  \fill (3.50,-1.80) circle (0.07);
+  \draw (3.50,-0.90) circle (0.15);
+  \node[gate] at (4.05,-0.90) {$\theta_{03}$};
+  \node[cont] at (4.68,0.20) {$01$};
+  \node[new] at (4.68,-0.70) {$03$};
+  \node[cont] at (4.68,-1.60) {$23$};
+  \node[cont] at (4.68,-2.50) {$3$};
+  \draw[gray, dotted] (4.95,0.45) -- (4.95,-3.05);
+  \draw (5.25,-0.90) -- (5.25,0.15);
+  \fill (5.25,-0.90) circle (0.07);
+  \draw (5.25,-0.00) circle (0.15);
+  \node[gate] at (5.80,-0.00) {$\theta_{13}$};
+  \node[new] at (6.43,0.20) {$13$};
+  \node[cont] at (6.43,-0.70) {$03$};
+  \node[cont] at (6.43,-1.60) {$23$};
+  \node[cont] at (6.43,-2.50) {$3$};
+\end{tikzpicture}
+\caption{Pair network without bootstrap on four qubits, virtual row
+$(0,1,2,3,\ast)$: the wires are declared to start with $01$, $12$, $23$ and
+$3$. Three {\cx}s in three layers realise all six pairs (10 {\cx}s and 7
+layers with the bootstrap, Figure~\ref{fig:pairnet}).}
+\label{fig:free}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{with bootstrap} & \multicolumn{2}{c}{free start} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$n$ & {\cx}s & layers & {\cx}s & layers \\
+\midrule
+4  & 10   & 7   & 3    & 3   \\
+8  & 49   & 17  & 41   & 14  \\
+16 & 236  & 37  & 217  & 30  \\
+32 & 988  & 77  & 953  & 62  \\
+64 & 4028 & 157 & 3961 & 126 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a dense pattern the depth is $2n-2$ from $n=6$ on, instead of
+$\lfloor 5(n-1)/2 \rfloor$, with about $(n-1)^2$ {\cx}s. The output
+distribution of the shortened circuits was checked against the ideal one for
+324 circuits with up to 12 qubits.
+
+\paragraph{Relation to Klaver et al.} For the dense pattern this is the
+circuit of Klaver et al.~\cite{klaver} for one layer of an all-to-all Ising
+problem on a line. Their circuit follows a ``spanning line'' of a
+two-dimensional parity code. Such a line is a row of the $n$ qubits and one
+empty element, which is the ghost, and one of their rounds puts one {\cx} on
+every edge of the line, the odd wires controlling the even ones and then the
+reverse. That is a round of virtual swaps as described above. We rebuilt the
+circuit of their Fig.~4(a) and found that, mirrored, its {\cx} layers are the
+layers of the pair network without bootstrap, and they also start from a row
+that Hadamards alone prepare. Their count is $(n-1)^2$ {\cx}s in depth $2n-2$
+and includes all single-qubit terms; without those, a few {\cx}s at the ends
+are never read, and the circuit used here has $(n-1)^2-8$. Two things in their
+paper are not used here. First, they apply the $\rz$ gates only on complete
+rows, after every second round, which changes the depth only in the convention
+that counts single-qubit gates as layers (Section~\ref{sec:comparison}).
+Second, they note that a circuit with single-qubit terms for $n$ qubits is a
+circuit without them for $n+1$ qubits. For an IQP circuit with $ZZ$ terms only,
+the output has even parity, so one qubit can be left out and its bit computed
+from the others; the dense pattern then needs $n-1$ wires, $(n-2)^2-1$ {\cx}s
+and depth $2n-4$. What~\cite{klaver} does not treat is a pattern that is not
+dense, for which Section~\ref{sec:sparse} chooses the row and cuts the network.
+
+The rule has limits. It needs the diagonal block to act on
+$|{+}\rangle^{\otimes n}$, so it does not apply to a second diagonal block
+behind other gates, as in a QAOA circuit with more than one layer. A
+single-qubit $Z$ rotation needs a wire that holds that single qubit, which the
+network offers only next to the ghost. The benchmark circuits have no such
+terms. A router could use the rule as well, but there it removes only the
+first {\cx} onto each qubit.
+
+\paragraph{How far is this from the optimum?} With a free start the question
+of the minimum depth changes: over all starting labellings, how few {\cx}
+layers realise every pair? An exhaustive search gives 3, 5 and 7 layers for
+$n = 4, 5, 6$, that is $2n-5$. For $n=4$ and $5$ every invertible labelling
+was tried, for $n=6$ the 8428 labellings in which each wire starts with a pair
+or a single qubit. The network above needs 3, 6 and 10 layers. All 196
+optimal circuits for $n=6$ have the same structure, the \emph{collector}
+(Figure~\ref{fig:collector}), and so do the minimum-depth circuits that start
+from single qubits. One wire keeps a fixed pair. Its neighbour, the collector,
+is the target of a {\cx} in every layer, alternately from the fixed pair and
+from the wire on its other side, which hands it one new qubit every two
+layers. The wires behind feed each other in a cascade that points towards the
+collector. A collector needs $2(n-2)-1 = 2n-5$ layers, which explains the
+number. The cascade does not extend to large $n$, though: the wires behind
+the collector hold successive differences of the stream of pairs, and these
+are pairs only at distances 1, 2, 4, 8, \dots\ along the stream. For seven
+qubits the search excludes depth 9 for all 252 labellings of this structure,
+while depth 10 is always possible.
+A construction that reaches $2n-5$ for every $n$ is not known; the network
+without bootstrap, at $2n-2$, is within three layers of the optimum where the
+optimum is known.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw (0.00,-0.00) -- (9.80,-0.00);
+  \draw (0.00,-0.90) -- (9.80,-0.90);
+  \draw (0.00,-1.80) -- (9.80,-1.80);
+  \draw (0.00,-2.70) -- (9.80,-2.70);
+  \draw (0.00,-3.60) -- (9.80,-3.60);
+  \draw (0.00,-4.50) -- (9.80,-4.50);
+  \node[lab] at (-0.30,-0.00) {$q_0$};
+  \node[cont] at (0.45,0.20) {$0$};
+  \node[lab] at (-0.30,-0.90) {$q_1$};
+  \node[new] at (0.45,-0.70) {$01$};
+  \node[lab] at (-0.30,-1.80) {$q_2$};
+  \node[new] at (0.45,-1.60) {$12$};
+  \node[lab] at (-0.30,-2.70) {$q_3$};
+  \node[new] at (0.45,-2.50) {$23$};
+  \node[lab] at (-0.30,-3.60) {$q_4$};
+  \node[new] at (0.45,-3.40) {$24$};
+  \node[lab] at (-0.30,-4.50) {$q_5$};
+  \node[new] at (0.45,-4.30) {$35$};
+  \draw[gray, dashed] (0.85,0.45) -- (0.85,-4.85);
+  \draw (1.15,-0.90) -- (1.15,-1.95);
+  \fill (1.15,-0.90) circle (0.07);
+  \draw (1.15,-1.80) circle (0.15);
+  \draw (1.15,-3.60) -- (1.15,-4.65);
+  \fill (1.15,-3.60) circle (0.07);
+  \draw (1.15,-4.50) circle (0.15);
+  \node[cont] at (1.77,0.20) {$0$};
+  \node[cont] at (1.77,-0.70) {$01$};
+  \node[new] at (1.77,-1.60) {$02$};
+  \node[cont] at (1.77,-2.50) {$23$};
+  \node[cont] at (1.77,-3.40) {$24$};
+  \node[cont] at (1.77,-4.30) {$2345$};
+  \draw[gray, dotted] (2.10,0.45) -- (2.10,-4.85);
+  \draw (2.40,-2.70) -- (2.40,-1.65);
+  \fill (2.40,-2.70) circle (0.07);
+  \draw (2.40,-1.80) circle (0.15);
+  \node[cont] at (3.02,0.20) {$0$};
+  \node[cont] at (3.02,-0.70) {$01$};
+  \node[new] at (3.02,-1.60) {$03$};
+  \node[cont] at (3.02,-2.50) {$23$};
+  \node[cont] at (3.02,-3.40) {$24$};
+  \node[cont] at (3.02,-4.30) {$2345$};
+  \draw[gray, dotted] (3.35,0.45) -- (3.35,-4.85);
+  \draw (3.65,-0.90) -- (3.65,-1.95);
+  \fill (3.65,-0.90) circle (0.07);
+  \draw (3.65,-1.80) circle (0.15);
+  \draw (3.65,-3.60) -- (3.65,-2.55);
+  \fill (3.65,-3.60) circle (0.07);
+  \draw (3.65,-2.70) circle (0.15);
+  \node[cont] at (4.27,0.20) {$0$};
+  \node[cont] at (4.27,-0.70) {$01$};
+  \node[new] at (4.27,-1.60) {$13$};
+  \node[new] at (4.27,-2.50) {$34$};
+  \node[cont] at (4.27,-3.40) {$24$};
+  \node[cont] at (4.27,-4.30) {$2345$};
+  \draw[gray, dotted] (4.60,0.45) -- (4.60,-4.85);
+  \draw (4.90,-2.70) -- (4.90,-1.65);
+  \fill (4.90,-2.70) circle (0.07);
+  \draw (4.90,-1.80) circle (0.15);
+  \draw (4.90,-4.50) -- (4.90,-3.45);
+  \fill (4.90,-4.50) circle (0.07);
+  \draw (4.90,-3.60) circle (0.15);
+  \node[cont] at (5.52,0.20) {$0$};
+  \node[cont] at (5.52,-0.70) {$01$};
+  \node[new] at (5.52,-1.60) {$14$};
+  \node[cont] at (5.52,-2.50) {$34$};
+  \node[cont] at (5.52,-3.40) {$35$};
+  \node[cont] at (5.52,-4.30) {$2345$};
+  \draw[gray, dotted] (5.85,0.45) -- (5.85,-4.85);
+  \draw (6.15,-0.90) -- (6.15,-1.95);
+  \fill (6.15,-0.90) circle (0.07);
+  \draw (6.15,-1.80) circle (0.15);
+  \draw (6.15,-3.60) -- (6.15,-2.55);
+  \fill (6.15,-3.60) circle (0.07);
+  \draw (6.15,-2.70) circle (0.15);
+  \node[cont] at (6.77,0.20) {$0$};
+  \node[cont] at (6.77,-0.70) {$01$};
+  \node[new] at (6.77,-1.60) {$04$};
+  \node[new] at (6.77,-2.50) {$45$};
+  \node[cont] at (6.77,-3.40) {$35$};
+  \node[cont] at (6.77,-4.30) {$2345$};
+  \draw[gray, dotted] (7.10,0.45) -- (7.10,-4.85);
+  \draw (7.40,-2.70) -- (7.40,-1.65);
+  \fill (7.40,-2.70) circle (0.07);
+  \draw (7.40,-1.80) circle (0.15);
+  \draw (7.40,-4.50) -- (7.40,-3.45);
+  \fill (7.40,-4.50) circle (0.07);
+  \draw (7.40,-3.60) circle (0.15);
+  \node[cont] at (8.02,0.20) {$0$};
+  \node[cont] at (8.02,-0.70) {$01$};
+  \node[new] at (8.02,-1.60) {$05$};
+  \node[cont] at (8.02,-2.50) {$45$};
+  \node[cont] at (8.02,-3.40) {$24$};
+  \node[cont] at (8.02,-4.30) {$2345$};
+  \draw[gray, dotted] (8.35,0.45) -- (8.35,-4.85);
+  \draw (8.65,-0.90) -- (8.65,-1.95);
+  \fill (8.65,-0.90) circle (0.07);
+  \draw (8.65,-1.80) circle (0.15);
+  \draw (8.65,-3.60) -- (8.65,-2.55);
+  \fill (8.65,-3.60) circle (0.07);
+  \draw (8.65,-2.70) circle (0.15);
+  \node[cont] at (9.27,0.20) {$0$};
+  \node[cont] at (9.27,-0.70) {$01$};
+  \node[new] at (9.27,-1.60) {$15$};
+  \node[new] at (9.27,-2.50) {$25$};
+  \node[cont] at (9.27,-3.40) {$24$};
+  \node[cont] at (9.27,-4.30) {$2345$};
+\end{tikzpicture}
+\caption{A minimum-depth circuit for six qubits with a free start: 7 layers,
+13 {\cx}s. Wire $q_1$ keeps the pair $01$. Wire $q_2$ is the collector: it
+receives a {\cx} in every layer and runs through all pairs of $\{0,1\}$ with
+$\{2,3,4,5\}$. Wires $q_3$ to $q_5$ feed it, with the weight-four parity
+$2345$ on $q_5$. Red marks a pair that appears for the first time.}
+\label{fig:collector}
+\end{figure}
+
+\section{Sparse patterns: relabelling and cutting}
+\label{sec:sparse}
+
+For a pattern that is not dense, running the full network wastes most of its
+rounds. Two steps adapt it to the pattern; neither changes the network itself.
+
+\paragraph{Relabelling.} The network is fixed, so the round $M_{ij}$ in which
+the qubits starting at positions $i$ and $j$ meet is known in advance. What can
+be chosen freely is which logical qubit starts at which position. We look for
+a placement $w$ that makes the last needed round,
+$\max_{(a,b)\in E} M_{w(a)\,w(b)}$, as early as possible. The search works
+with a target round $R$. A term that meets later than $R$ is \emph{late}, and
+simulated annealing over $w$, where a move exchanges two qubits, minimises a
+cost that is zero exactly when no term is late and otherwise grows with the
+distance between the two qubits of each late term after round $R$. The target
+is lowered one round at a time, each anneal starting from the previous
+placement, until several targets in a row cannot be met. One such chain is
+unreliable: for the RHG lattice at $n=90$ it ends anywhere between 19 and 38
+rounds. We therefore run twenty chains, from the identity, from a reverse
+Cuthill--McKee ordering of the interaction graph and from random placements,
+and keep the shortest network. An earlier version minimised a soft maximum of
+the meeting rounds in a single anneal. It sees only the latest term, and for
+the lattice it gave pair networks with about twice as many rounds.
+
+\paragraph{Cutting.} The network is then run only as far as needed:
+\begin{itemize}
+  \item it stops after the round that covers the last term of $E$;
+  \item a swap of two qubits that share a term is a fused block (3 {\cx}s);
+        a swap of two qubits that do not is a bare SWAP, and it is dropped
+        when neither qubit has an uncovered partner left;
+  \item terms whose qubits are adjacent but would be pulled apart by the
+        coming round get a plain $ZZ$ (2 {\cx}s) first, and when all remaining
+        terms are adjacent the network finishes with plain $ZZ$s.
+\end{itemize}
+In the pair network the ghost is one more token of the search: without the
+bootstrap (Section~\ref{sec:free}) nothing ties it to the middle of the
+virtual row. The table $M$ of the pair network also contains the pairs that
+appear between the two {\cx} layers of a round. After the cut, a backward pass
+over the circuit deletes every {\cx} whose target is never read again, neither
+by an $\rz$ nor by a {\cx} that is kept. The basis left behind by the cut network is again handled
+by the classical relabelling of Section~1.
+
+\paragraph{Example.} Figure~\ref{fig:relabel} shows a $2\times 3$ grid of six
+qubits. With the natural labelling $0,\dots,5$ the swap network needs four swap
+rounds and 33 {\cx}s. Placing the qubits along the path $0,3,4,1,2,5$ makes
+five of the seven terms adjacent, and a single swap round completes the
+pattern with 17 {\cx}s. For the pair network (without bootstrap, ghost at the
+end of the row) the same change takes the circuit from 11 {\cx}s in 7 layers
+to 4 {\cx}s in 2 layers, and the search finds this placement.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw[gray, dashed] (0.00,0.00) -- (1.10,0.00);
+  \draw[very thick] (1.10,0.00) -- (2.20,0.00);
+  \draw[very thick] (0.00,-1.10) -- (1.10,-1.10);
+  \draw[gray, dashed] (1.10,-1.10) -- (2.20,-1.10);
+  \draw[very thick] (0.00,0.00) -- (0.00,-1.10);
+  \draw[very thick] (1.10,0.00) -- (1.10,-1.10);
+  \draw[very thick] (2.20,0.00) -- (2.20,-1.10);
+  \node[gate, minimum width=0.45cm] at (0.00,0.00) {$0$};
+  \node[gate, minimum width=0.45cm] at (1.10,0.00) {$1$};
+  \node[gate, minimum width=0.45cm] at (2.20,0.00) {$2$};
+  \node[gate, minimum width=0.45cm] at (0.00,-1.10) {$3$};
+  \node[gate, minimum width=0.45cm] at (1.10,-1.10) {$4$};
+  \node[gate, minimum width=0.45cm] at (2.20,-1.10) {$5$};
+  \node[lab] at (1.10,0.60) {interaction graph};
+  \node[lab] at (7.10,0.60) {line of six qubits};
+  \node[lab, left] at (4.30,0.00) {start};
+  \draw[gray] (4.60,0.00) -- (9.35,0.00);
+  \draw[very thick] (5.55,0.00) -- (6.50,0.00);
+  \node[lab] at (6.02,0.32) {\tiny ZZ};
+  \draw[very thick] (7.45,0.00) -- (8.40,0.00);
+  \node[lab] at (7.92,0.32) {\tiny ZZ};
+  \node[gate, minimum width=0.45cm] at (4.60,0.00) {$0$};
+  \node[gate, minimum width=0.45cm] at (5.55,0.00) {$3$};
+  \node[gate, minimum width=0.45cm] at (6.50,0.00) {$4$};
+  \node[gate, minimum width=0.45cm] at (7.45,0.00) {$1$};
+  \node[gate, minimum width=0.45cm] at (8.40,0.00) {$2$};
+  \node[gate, minimum width=0.45cm] at (9.35,0.00) {$5$};
+  \node[lab, left] at (4.30,-0.75) {swap round};
+  \draw[gray] (4.60,-0.75) -- (9.35,-0.75);
+  \draw[very thick] (4.60,-0.75) -- (5.55,-0.75);
+  \node[lab] at (5.07,-0.43) {\tiny swap+ZZ};
+  \draw[very thick] (6.50,-0.75) -- (7.45,-0.75);
+  \node[lab] at (6.97,-0.43) {\tiny swap+ZZ};
+  \draw[very thick] (8.40,-0.75) -- (9.35,-0.75);
+  \node[lab] at (8.88,-0.43) {\tiny swap+ZZ};
+  \node[gate, minimum width=0.45cm] at (4.60,-0.75) {$0$};
+  \node[gate, minimum width=0.45cm] at (5.55,-0.75) {$3$};
+  \node[gate, minimum width=0.45cm] at (6.50,-0.75) {$4$};
+  \node[gate, minimum width=0.45cm] at (7.45,-0.75) {$1$};
+  \node[gate, minimum width=0.45cm] at (8.40,-0.75) {$2$};
+  \node[gate, minimum width=0.45cm] at (9.35,-0.75) {$5$};
+  \node[lab, left] at (4.30,-1.50) {end};
+  \draw[gray] (4.60,-1.50) -- (9.35,-1.50);
+  \draw[very thick] (5.55,-1.50) -- (6.50,-1.50);
+  \node[lab] at (6.02,-1.18) {\tiny ZZ};
+  \draw[very thick] (7.45,-1.50) -- (8.40,-1.50);
+  \node[lab] at (7.92,-1.18) {\tiny ZZ};
+  \node[gate, minimum width=0.45cm] at (4.60,-1.50) {$3$};
+  \node[gate, minimum width=0.45cm] at (5.55,-1.50) {$0$};
+  \node[gate, minimum width=0.45cm] at (6.50,-1.50) {$1$};
+  \node[gate, minimum width=0.45cm] at (7.45,-1.50) {$4$};
+  \node[gate, minimum width=0.45cm] at (8.40,-1.50) {$5$};
+  \node[gate, minimum width=0.45cm] at (9.35,-1.50) {$2$};
+\end{tikzpicture}
+\caption{Relabelling and cutting for a $2\times 3$ grid pattern. Left: the
+pattern, with the chosen line order drawn bold. Right: the cut swap network.
+Two plain $ZZ$s, one round of three fused swaps, and two plain $ZZ$s cover all
+seven terms.}
+\label{fig:relabel}
+\end{figure}
+
+\paragraph{Limits.} Relabelling cannot shorten the network arbitrarily. A
+random graph with 40\,\% of all pairs at $n=32$ still needs about 24 of the 32
+rounds in either network. For the RHG lattice at $n=90$ the swap network needs
+31 rounds and the pair network 17, because the pairs between the two {\cx}
+layers of a round are terms of the lattice that the swap network only reaches
+much later. The search is also noisy: repeated runs for the swap network at
+$n=90$ ended between 3000 and 3500 {\cx}s.
+
+\section{Comparison with Tket and Qiskit}
+\label{sec:comparison}
+
+The naive approach compiles each term as {\cx}--$\rz$--{\cx} in the natural
+order of the pairs and lets a router insert SWAPs. We compare against the two
+routers used for this purpose: Tket (LexiRoute) and Qiskit (VF2 or Sabre
+layout followed by SabreSwap). Tket is run from two initial placements, graph
+placement as in~\cite{placidi} and line placement, and the shallower result
+is kept for each circuit. This matters: Tket's default silently switches from
+the first to the second when its placement search runs out of time, so a
+single run is not reproducible. For the dense pattern on SC$_3$ graph
+placement gives a depth of 1028, the value reported in~\cite{placidi}, and
+line placement gives 444. The networks are the ones of the previous
+sections: the pair network without its bootstrap, and both networks with the
+searched placement.
+Table~\ref{tab:results} gives the depth and the two-qubit gate count on two of
+the devices of~\cite{placidi}: SC$_1$, a 105-qubit triangular lattice with a
+native CZ gate, and SC$_3$, the 127-qubit heavy-hex layout with a native CX
+gate. The patterns are the dense one (496 pairs at $n=32$), the sparse one (a
+random 40\,\% of the pairs) and the RHG lattice (144 terms at $n=90$).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ll rr rr rr rr rr@{}}
+\toprule
+ & & \multicolumn{2}{c}{all-to-all} & \multicolumn{2}{c}{Tket}
+   & \multicolumn{2}{c}{Qiskit} & \multicolumn{2}{c}{swap network}
+   & \multicolumn{2}{c}{pair network} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+pattern & device & depth & 2q & depth & 2q & depth & 2q & depth & 2q & depth & 2q \\
+\midrule
+dense, $n=32$  & SC$_1$ & 495 & 992 & 1833 & 1844 & 2028 & 1906 & 327 & 1488 & \textbf{247} & \textbf{953} \\
+               & SC$_3$ & 189 & 992 &  444 & 1786 &  674 & 2428 & 134 & 1488 & \textbf{99}  & \textbf{953} \\
+\addlinespace
+sparse, $n=32$ & SC$_1$ & 348 & 393 & 1242 &  960 & 1118 &  910 & 257 & 1125 & \textbf{196} & \textbf{712} \\
+               & SC$_3$ & 132 & 393 &  628 & 1738 &  505 & 1534 & 104 & 1125 & \textbf{74}  & \textbf{712} \\
+\addlinespace
+RHG, $n=90$    & SC$_1$ & 191 & 288 &  689 & 1023 &  744 & \textbf{948} & 312 & 3485 & \textbf{151} & 1282 \\
+               & SC$_3$ &  72 & 288 &  524 & 1925 &  336 & 1420 & 115 & 3485 & \textbf{50}  & \textbf{1282} \\
+\bottomrule
+\end{tabular}
+\caption{Depth and number of two-qubit gates (2q) after compilation to the
+native gate set. Depth counts all native gates, including single-qubit gates
+and the Hadamard layers. ``All-to-all'' is the naive circuit without any
+connectivity constraint. Router values are means over 20 random instances
+(Tket: the better of its two placements for each instance); network values
+are one instance for dense and RHG (the cost does not depend on the angles)
+and the mean of three for sparse. Bold marks the best value on the device.}
+\label{tab:results}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Dense.} The pair network is 4.5 to 8 times shallower than the
+        routers and uses about half as many two-qubit gates. Its gate count
+        (953) is even below the all-to-all compilation (992), and its depth is
+        half the all-to-all depth, because the natural pair order is not a
+        depth-optimal schedule.
+  \item \textbf{Sparse.} The pair network is 6 to 8.5 times shallower and uses
+        20 to 60\,\% fewer two-qubit gates than the routers. The swap network
+        is a third deeper than the pair network and uses more gates than both
+        routers on SC$_1$.
+  \item \textbf{RHG.} The pair network is 4.5 to 10 times shallower than the
+        routers and shallower than the all-to-all circuit. On SC$_3$ it also
+        uses the fewest two-qubit gates. On SC$_1$ the routers use fewer (948
+        and 1023 against 1282): the triangular lattice is connected well
+        enough that they need few SWAPs for a lattice with 144 terms. The swap
+        network is twice as deep as the pair network here and needs almost
+        three times as many gates.
+  \item \textbf{A chain.} For a pattern whose terms form a tree, such as a
+        chain of nearest neighbours, the pair network needs no two-qubit gate
+        at all: every term can be one of the starting labels.
+\end{itemize}
+
+\paragraph{A second depth convention.} The depths in Table~\ref{tab:results}
+are taken after the compile step of~\cite{placidi}, which rebases to the
+native gates and removes redundant gates but does not merge neighbouring
+single-qubit gates. On a device with a native CZ gate a {\cx} becomes a CZ
+with a Hadamard before and after it on the target, and two {\cx}s onto the
+same target leave two Hadamards between them that are never cancelled. The
+depth then counts every one of these gates as a layer, and~\cite{placidi}
+multiplies it by a two-qubit error rate, although a single-qubit gate is about
+ten times more accurate than a two-qubit gate on SC$_1$ and forty times on
+SC$_3$.
+
+Table~\ref{tab:twoq} therefore repeats the comparison in a convention that
+charges every gate with its own error. Neighbouring single-qubit gates are
+merged first. The \emph{error-weighted depth} is the longest chain of gates in
+which a two-qubit gate counts $1$, a physical single-qubit gate counts
+$e_1/e_2$ and an $\rz$ counts nothing, since it is a change of reference frame.
+Here $e_2$ is the two-qubit error of~\cite{placidi} ($3.3\cdot 10^{-3}$ on
+SC$_1$, $1.146\cdot 10^{-2}$ on SC$_3$) and $e_1$ the published single-qubit
+error of the device ($3.5\cdot 10^{-4}$ and $2.9\cdot 10^{-4}$), so a
+single-qubit gate weighs $0.11$ on SC$_1$ and $0.025$ on SC$_3$. This depth is
+in units of two-qubit layers and can be compared with the same boundary
+$D^*(e_2)$. The table also gives the \emph{expected number of gate errors},
+$-\ln F$ for the product of gate fidelities
+\[
+  F = (1-e_2)^{N_2}\,(1-e_1)^{N_1},
+\]
+where $N_2$ and $N_1$ count the two-qubit and the physical single-qubit
+gates. Only gate errors enter both measures.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll rrrrr@{}}
+\toprule
+pattern & device & all-to-all & Tket & Qiskit & swap network & pair network \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{error-weighted depth}} \\
+dense, $n=32$  & SC$_1$ & 129 & 520 & 621 & 106 & \textbf{66} \\
+               & SC$_3$ & 122 & 310 & 536 &  96 & \textbf{62} \\
+sparse, $n=32$ & SC$_1$ &  89 & 373 & 350 &  83 & \textbf{50} \\
+               & SC$_3$ &  84 & 548 & 429 &  75 & \textbf{47} \\
+RHG, $n=90$    & SC$_1$ &  48 & 218 & 239 & 107 & \textbf{38} \\
+               & SC$_3$ &  44 & 453 & 274 &  97 & \textbf{36} \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{expected number of gate errors}} \\
+dense, $n=32$  & SC$_1$ &  3.5 &  6.5 &  7.0 &  5.9 & \textbf{3.5} \\
+               & SC$_3$ & 11.5 & 20.6 & 28.0 & 17.2 & \textbf{11.0} \\
+sparse, $n=32$ & SC$_1$ &  1.4 &  3.6 &  3.4 &  4.5 & \textbf{2.6} \\
+               & SC$_3$ &  4.5 & 20.1 & 17.7 & 13.0 & \textbf{8.2} \\
+RHG, $n=90$    & SC$_1$ &  1.1 &  3.9 & \textbf{3.7} & 13.9 & 4.7 \\
+               & SC$_3$ &  3.4 & 22.2 & 16.4 & 40.2 & \textbf{14.8} \\
+\bottomrule
+\end{tabular}
+\caption{The comparison of Table~\ref{tab:results} with every gate charged by
+its own error: error-weighted depth, and expected number of gate errors
+$-\ln F$. Bold marks the best method that respects the connectivity.}
+\label{tab:twoq}
+\end{table}
+
+In this convention every depth is close to the number of two-qubit layers,
+and the pair network is 5 to 13 times shallower than the routers. For the
+dense pattern it reaches, on a line, the depth $2n-2$ of an all-to-all circuit
+in which the {\cx}--$\rz$--{\cx} blocks are scheduled optimally. Against the
+boundary of~\cite{placidi}, $D^*=1942$ on SC$_1$ and $450$ on SC$_3$, the pair
+network is far below on both devices, and it stays below on all five devices
+of~\cite{placidi}, including the noisiest one, where $D^*=82$ and the pair
+network has 74 (dense) and 57 (sparse). The routers are above the boundary on
+the two noisiest devices in either convention.
+
+The fidelity estimate ranks the methods the same way, with one exception. For
+the dense pattern on SC$_1$ the pair network has $F \approx 0.03$, against
+about $10^{-3}$ for the routers. For RHG on SC$_1$ the routers are slightly
+ahead ($3.7$ and $3.9$ expected errors against $4.7$), because they use fewer
+two-qubit gates there. The fidelities themselves are small in every column,
+and the model is crude: errors are independent and equal across the chip, and
+crosstalk and measurement are left out. It serves to rank the methods.
+
+\section{Two open ideas}
+
+\subsection{Routing without a path of \texorpdfstring{$n$}{n} qubits}
+
+Both networks need a simple path of $n$ qubits in the device. This fails for
+the largest instance of~\cite{placidi}: the RHG lattice with $n=127$ on the
+127-qubit heavy-hex device. That graph is bipartite with colour classes of 54
+and 73 qubits, so its longest path has at most 109 qubits. At present we fall
+back to the routers there (Qiskit reaches a depth of about 516). Directions
+that have not been tried:
+\begin{itemize}
+  \item \textbf{Pair network on a tree.} In the pair network the wire contents
+        always form a path over the virtual tokens. More generally they can
+        form any spanning tree over the qubits and the ghost, and a {\cx}
+        slides one end of a tree edge along a neighbouring edge. A network
+        defined on a spanning tree of the device (for heavy-hex, a path with
+        short side branches) would not need a Hamiltonian path. The open
+        question is a round schedule on a tree that still brings every needed
+        pair together in a number of rounds linear in $n$.
+  \item \textbf{Side qubits as parking places.} A long path that misses some
+        qubits can treat each missed qubit as a siding attached to the path:
+        its qubit is swapped in when its terms are due and swapped out
+        afterwards. The relabelling step would then also decide which logical
+        qubits sit on sidings (those with few terms).
+  \item \textbf{Several lines.} Split the qubits over two or more paths, run a
+        network inside each path, and exchange blocks of qubits between paths
+        through the couplers that join them. For lattice-like patterns such as
+        RHG, a network on the two-dimensional device graph itself may be the
+        better choice, since the line needs 37 rounds where the degree of the
+        lattice only demands 4.
+\end{itemize}
+
+\subsection{Approximating the circuit to save gates}
+
+So far every circuit is exact. Accepting a small error in the output
+distribution could save gates in several ways:
+\begin{itemize}
+  \item \textbf{Dropping weak terms.} The angles only matter modulo $\pi$,
+        since $ZZ(\pi)$ is a pair of local $Z$ gates. Dropping a set $S$ of
+        terms changes the output distribution by at most
+        $\tfrac12\sum_{e\in S}|\theta_e|$ in total variation distance, with
+        $\theta_e$ reduced to $(-\pi/2,\pi/2]$. A dropped term saves its
+        {\cx}s directly, and more importantly it can shorten the cut: the
+        relabelling could be asked to push the weak terms into the last
+        rounds and stop before them (annealing with angle-dependent weights).
+  \item \textbf{Snapping angles to Clifford values.} A term with
+        $\theta=\pi/2$ turns the fused block into a two-{\cx} gate. One test
+        of this was discouraging: at $n=12$, snapping the 20\,\% of angles
+        nearest to $\pi/2$ saved 6.6\,\% of the {\cx}s for a total variation
+        distance of 0.16, and no depth. It has not been tried for the pair
+        network.
+  \item \textbf{Trading approximation against noise.} On a noisy device each
+        {\cx} costs fidelity, so a term should be dropped whenever its
+        contribution is smaller than the noise its gates add. This gives a
+        natural threshold that depends on the device error rate, and it
+        replaces a fixed error budget.
+  \item \textbf{Choosing the pattern to fit the network.} When the circuit is
+        trained, as in an IQP Born machine, no approximation is needed at all:
+        the model can be restricted from the start to the pairs that the
+        network meets in its first $r$ rounds. Whether such patterns keep the
+        circuit hard to simulate classically is an open question.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{placidi} L.~Placidi, E.~Rinaldi, K.~Fujii, C.-Y.~Liu,
+  \emph{The Impact of Qubit Connectivity on Quantum Advantage in Noisy IQP
+  Circuits}, arXiv:2604.12635.
+\bibitem{kivlichan} I.~D.~Kivlichan et al.,
+  \emph{Quantum Simulation of Electronic Structure with Linear Depth and
+  Connectivity}, Phys.\ Rev.\ Lett.\ \textbf{120}, 110501 (2018).
+\bibitem{ogorman} B.~O'Gorman, W.~J.~Huggins, E.~G.~Rieffel, K.~B.~Whaley,
+  \emph{Generalized swap networks for near-term quantum computing},
+  arXiv:1905.05118.
+\bibitem{klaver} B.~Klaver, S.~M.~A.~Rombouts, M.~Fellner, A.~Messinger,
+  K.~Ender, K.~Ludwig, W.~Lechner, \emph{SWAP-less implementation of quantum
+  algorithms}, Phys.\ Rev.\ A \textbf{113}, 012443 (2026), arXiv:2408.10907.
+\end{thebibliography}
+
+\end{document}

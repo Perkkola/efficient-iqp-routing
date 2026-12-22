@@ -1,0 +1,6 @@
+started Fri Dec  4 20:39:28 EET 2026 n=8 W=3 workers=2 pids=40202 40204
+RESULT n=8 W=3: NONE, schedule with <= 3 waste does not exist (Fri Dec  4 20:40:59 EET 2026)
+n=8 W=3 depth=31 worker 0/2 prefix-depth 4 tt=2^25
+NONE: exhausted in 66s, 417468160 nodes, 276368080 tt hits
+n=8 W=3 depth=31 worker 1/2 prefix-depth 4 tt=2^25
+NONE: exhausted in 79s, 723239502 nodes, 479857047 tt hits

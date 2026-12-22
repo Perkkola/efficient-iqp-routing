@@ -1,0 +1,985 @@
+{
+ "table": [
+  {
+   "n": 4,
+   "pairs": 6,
+   "paper": [
+    9,
+    6
+   ],
+   "paper_pairs_trimmed": [
+    5,
+    4
+   ],
+   "pipeline": [
+    3,
+    3
+   ],
+   "ghost": 4,
+   "reference": [
+    3,
+    3
+   ],
+   "reference_wires": 3
+  },
+  {
+   "n": 5,
+   "pairs": 10,
+   "paper": [
+    16,
+    8
+   ],
+   "paper_pairs_trimmed": [
+    12,
+    8
+   ],
+   "pipeline": [
+    8,
+    7
+   ],
+   "ghost": 4,
+   "reference": [
+    8,
+    6
+   ],
+   "reference_wires": 4
+  },
+  {
+   "n": 6,
+   "pairs": 15,
+   "paper": [
+    25,
+    10
+   ],
+   "paper_pairs_trimmed": [
+    21,
+    10
+   ],
+   "pipeline": [
+    17,
+    10
+   ],
+   "ghost": 4,
+   "reference": [
+    15,
+    8
+   ],
+   "reference_wires": 5
+  },
+  {
+   "n": 7,
+   "pairs": 21,
+   "paper": [
+    36,
+    12
+   ],
+   "paper_pairs_trimmed": [
+    32,
+    12
+   ],
+   "pipeline": [
+    28,
+    12
+   ],
+   "ghost": 4,
+   "reference": [
+    24,
+    10
+   ],
+   "reference_wires": 6
+  },
+  {
+   "n": 8,
+   "pairs": 28,
+   "paper": [
+    49,
+    14
+   ],
+   "paper_pairs_trimmed": [
+    45,
+    14
+   ],
+   "pipeline": [
+    41,
+    14
+   ],
+   "ghost": 4,
+   "reference": [
+    35,
+    12
+   ],
+   "reference_wires": 7
+  },
+  {
+   "n": 12,
+   "pairs": 66,
+   "paper": [
+    121,
+    22
+   ],
+   "paper_pairs_trimmed": [
+    117,
+    22
+   ],
+   "pipeline": [
+    113,
+    22
+   ],
+   "ghost": 4,
+   "reference": [
+    99,
+    20
+   ],
+   "reference_wires": 11
+  },
+  {
+   "n": 16,
+   "pairs": 120,
+   "paper": [
+    225,
+    30
+   ],
+   "paper_pairs_trimmed": [
+    221,
+    30
+   ],
+   "pipeline": [
+    217,
+    30
+   ],
+   "ghost": 4,
+   "reference": [
+    195,
+    28
+   ],
+   "reference_wires": 15
+  },
+  {
+   "n": 24,
+   "pairs": 276,
+   "paper": [
+    529,
+    46
+   ],
+   "paper_pairs_trimmed": [
+    525,
+    46
+   ],
+   "pipeline": [
+    521,
+    46
+   ],
+   "ghost": 4,
+   "reference": [
+    483,
+    44
+   ],
+   "reference_wires": 23
+  },
+  {
+   "n": 32,
+   "pairs": 496,
+   "paper": [
+    961,
+    62
+   ],
+   "paper_pairs_trimmed": [
+    957,
+    62
+   ],
+   "pipeline": [
+    953,
+    62
+   ],
+   "ghost": 4,
+   "reference": [
+    899,
+    60
+   ],
+   "reference_wires": 31
+  },
+  {
+   "n": 48,
+   "pairs": 1128,
+   "paper": [
+    2209,
+    94
+   ],
+   "paper_pairs_trimmed": [
+    2205,
+    94
+   ],
+   "pipeline": [
+    2201,
+    94
+   ],
+   "ghost": 4,
+   "reference": [
+    2115,
+    92
+   ],
+   "reference_wires": 47
+  },
+  {
+   "n": 64,
+   "pairs": 2016,
+   "paper": [
+    3969,
+    126
+   ],
+   "paper_pairs_trimmed": [
+    3965,
+    126
+   ],
+   "pipeline": [
+    3961,
+    126
+   ],
+   "ghost": 4,
+   "reference": [
+    3843,
+    124
+   ],
+   "reference_wires": 63
+  }
+ ],
+ "devices": [
+  {
+   "case": "dense 32",
+   "topology": "SC_1",
+   "circuit": "paper U_P, as published",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 3.534306797496096,
+   "depth_h": 265,
+   "two_qubit_h": 961,
+   "depth_w_h": 65.3939,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 961,
+   "single_h": 1022,
+   "cx": 961
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 3.5106636315406474,
+   "depth_h": 247,
+   "two_qubit_h": 953,
+   "depth_w_h": 65.5,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 1030,
+   "cx": 953
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_1",
+   "circuit": "pipeline row, Rz on rows",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 3.527695883478643,
+   "depth_h": 264,
+   "two_qubit_h": 959,
+   "depth_w_h": 65.3939,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 1022,
+   "cx": 959
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_1",
+   "circuit": "reference qubit",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 3.3129155835331674,
+   "depth_h": 243,
+   "two_qubit_h": 899,
+   "depth_w_h": 63.3939,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 899,
+   "single_h": 975,
+   "cx": 899
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_1",
+   "circuit": "reference qubit, Rz on rows",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 3.311320182841758,
+   "depth_h": 257,
+   "two_qubit_h": 900,
+   "depth_w_h": 63.2879,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 900,
+   "single_h": 961,
+   "cx": 900
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_2",
+   "circuit": "paper U_P, as published",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 7.419877061913317,
+   "depth_h": 265,
+   "two_qubit_h": 961,
+   "depth_w_h": 70.5333,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 961,
+   "single_h": 1022,
+   "cx": 961
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_2",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 7.384542734244603,
+   "depth_h": 247,
+   "two_qubit_h": 953,
+   "depth_w_h": 70.8,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 1030,
+   "cx": 953
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_2",
+   "circuit": "pipeline row, Rz on rows",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 7.40784091726219,
+   "depth_h": 264,
+   "two_qubit_h": 959,
+   "depth_w_h": 70.5333,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 1022,
+   "cx": 959
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_2",
+   "circuit": "reference qubit",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 6.971496353480639,
+   "depth_h": 243,
+   "two_qubit_h": 899,
+   "depth_w_h": 68.5333,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 899,
+   "single_h": 975,
+   "cx": 899
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_2",
+   "circuit": "reference qubit, Rz on rows",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 6.955096486668568,
+   "depth_h": 257,
+   "two_qubit_h": 900,
+   "depth_w_h": 68.2667,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 900,
+   "single_h": 961,
+   "cx": 900
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_3",
+   "circuit": "paper U_P, as published",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 11.095213828637077,
+   "depth_h": 83,
+   "two_qubit_h": 961,
+   "depth_w_h": 62.0506,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 961,
+   "single_h": 64,
+   "cx": 961
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 11.003004453928094,
+   "depth_h": 99,
+   "two_qubit_h": 953,
+   "depth_w_h": 62.0506,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 64,
+   "cx": 953
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_3",
+   "circuit": "pipeline row, Rz on rows",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 11.072161484959832,
+   "depth_h": 83,
+   "two_qubit_h": 959,
+   "depth_w_h": 62.0506,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 64,
+   "cx": 959
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_3",
+   "circuit": "reference qubit",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 10.38001109052619,
+   "depth_h": 96,
+   "two_qubit_h": 899,
+   "depth_w_h": 60.0506,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 899,
+   "single_h": 62,
+   "cx": 899
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_3",
+   "circuit": "reference qubit, Rz on rows",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 10.391537262364814,
+   "depth_h": 80,
+   "two_qubit_h": 900,
+   "depth_w_h": 60.0506,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 900,
+   "single_h": 62,
+   "cx": 900
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_4",
+   "circuit": "paper U_P, as published",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 18.916277202769212,
+   "depth_h": 83,
+   "two_qubit_h": 961,
+   "depth_w_h": 62.1443,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 961,
+   "single_h": 64,
+   "cx": 961
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_4",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 18.75955200464918,
+   "depth_h": 99,
+   "two_qubit_h": 953,
+   "depth_w_h": 62.1443,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 64,
+   "cx": 953
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_4",
+   "circuit": "pipeline row, Rz on rows",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 18.877095903239205,
+   "depth_h": 83,
+   "two_qubit_h": 959,
+   "depth_w_h": 62.1443,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 64,
+   "cx": 959
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_4",
+   "circuit": "reference qubit",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 17.6988549555077,
+   "depth_h": 96,
+   "two_qubit_h": 899,
+   "depth_w_h": 60.1443,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 899,
+   "single_h": 62,
+   "cx": 899
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_4",
+   "circuit": "reference qubit, Rz on rows",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 17.718445605272702,
+   "depth_h": 80,
+   "two_qubit_h": 900,
+   "depth_w_h": 60.1443,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 900,
+   "single_h": 62,
+   "cx": 900
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_5",
+   "circuit": "paper U_P, as published",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 58.69035983311933,
+   "depth_h": 267,
+   "two_qubit_h": 961,
+   "depth_w_h": 74.4,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 961,
+   "single_h": 2914,
+   "cx": 961
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_5",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 58.19836165890644,
+   "depth_h": 252,
+   "two_qubit_h": 953,
+   "depth_w_h": 74.4,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 2889,
+   "cx": 953
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_5",
+   "circuit": "pipeline row, Rz on rows",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 58.568512942705524,
+   "depth_h": 267,
+   "two_qubit_h": 959,
+   "depth_w_h": 74.4,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 2908,
+   "cx": 959
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_5",
+   "circuit": "reference qubit",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 54.90849561773383,
+   "depth_h": 245,
+   "two_qubit_h": 899,
+   "depth_w_h": 72.0,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 899,
+   "single_h": 2727,
+   "cx": 899
+  },
+  {
+   "case": "dense 32",
+   "topology": "SC_5",
+   "circuit": "reference qubit, Rz on rows",
+   "wires": 31,
+   "cx_layers": 60,
+   "errors": 54.96941906294073,
+   "depth_h": 258,
+   "two_qubit_h": 900,
+   "depth_w_h": 72.0,
+   "depth_2q_h": 60,
+   "two_qubit_m_h": 900,
+   "single_h": 2730,
+   "cx": 900
+  }
+ ],
+ "rz": [
+  {
+   "case": "dense 32 s0",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 3.5106636315406474,
+   "depth_h": 247,
+   "two_qubit_h": 953,
+   "depth_w_h": 65.5,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 1030,
+   "cx": 953
+  },
+  {
+   "case": "dense 32 s0",
+   "topology": "SC_1",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 3.527695883478643,
+   "depth_h": 264,
+   "two_qubit_h": 959,
+   "depth_w_h": 65.3939,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 1022,
+   "cx": 959
+  },
+  {
+   "case": "dense 32 s0",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 11.003004453928094,
+   "depth_h": 99,
+   "two_qubit_h": 953,
+   "depth_w_h": 62.0506,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 953,
+   "single_h": 64,
+   "cx": 953
+  },
+  {
+   "case": "dense 32 s0",
+   "topology": "SC_3",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 62,
+   "errors": 11.072161484959832,
+   "depth_h": 83,
+   "two_qubit_h": 959,
+   "depth_w_h": 62.0506,
+   "depth_2q_h": 62,
+   "two_qubit_m_h": 959,
+   "single_h": 64,
+   "cx": 959
+  },
+  {
+   "case": "sparse 32 s0",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 46,
+   "errors": 2.546111774357221,
+   "depth_h": 191,
+   "two_qubit_h": 690,
+   "depth_w_h": 48.6515,
+   "depth_2q_h": 46,
+   "two_qubit_m_h": 690,
+   "single_h": 758,
+   "cx": 690
+  },
+  {
+   "case": "sparse 32 s0",
+   "topology": "SC_1",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 46,
+   "errors": 2.585077135933348,
+   "depth_h": 195,
+   "two_qubit_h": 702,
+   "depth_w_h": 48.6515,
+   "depth_2q_h": 46,
+   "two_qubit_m_h": 702,
+   "single_h": 756,
+   "cx": 702
+  },
+  {
+   "case": "sparse 32 s0",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 46,
+   "errors": 7.971621260370255,
+   "depth_h": 71,
+   "two_qubit_h": 690,
+   "depth_w_h": 46.0506,
+   "depth_2q_h": 46,
+   "two_qubit_m_h": 690,
+   "single_h": 64,
+   "cx": 690
+  },
+  {
+   "case": "sparse 32 s0",
+   "topology": "SC_3",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 46,
+   "errors": 8.10993532243373,
+   "depth_h": 64,
+   "two_qubit_h": 702,
+   "depth_w_h": 46.0506,
+   "depth_2q_h": 46,
+   "two_qubit_m_h": 702,
+   "single_h": 64,
+   "cx": 702
+  },
+  {
+   "case": "sparse 32 s1",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 2.689377109533667,
+   "depth_h": 199,
+   "two_qubit_h": 729,
+   "depth_w_h": 50.7576,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 729,
+   "single_h": 799,
+   "cx": 729
+  },
+  {
+   "case": "sparse 32 s1",
+   "topology": "SC_1",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 2.707459545264549,
+   "depth_h": 206,
+   "two_qubit_h": 735,
+   "depth_w_h": 50.7576,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 735,
+   "single_h": 794,
+   "cx": 735
+  },
+  {
+   "case": "sparse 32 s1",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 8.42114196207655,
+   "depth_h": 76,
+   "two_qubit_h": 729,
+   "depth_w_h": 48.0506,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 729,
+   "single_h": 64,
+   "cx": 729
+  },
+  {
+   "case": "sparse 32 s1",
+   "topology": "SC_3",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 8.490298993108288,
+   "depth_h": 66,
+   "two_qubit_h": 735,
+   "depth_w_h": 48.0506,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 735,
+   "single_h": 64,
+   "cx": 735
+  },
+  {
+   "case": "sparse 32 s2",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 2.641855371984382,
+   "depth_h": 199,
+   "two_qubit_h": 716,
+   "depth_w_h": 50.7576,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 716,
+   "single_h": 786,
+   "cx": 716
+  },
+  {
+   "case": "sparse 32 s2",
+   "topology": "SC_1",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 2.6884818313708485,
+   "depth_h": 204,
+   "two_qubit_h": 730,
+   "depth_w_h": 50.7576,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 730,
+   "single_h": 787,
+   "cx": 730
+  },
+  {
+   "case": "sparse 32 s2",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 8.271301728174452,
+   "depth_h": 75,
+   "two_qubit_h": 716,
+   "depth_w_h": 48.0506,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 716,
+   "single_h": 64,
+   "cx": 716
+  },
+  {
+   "case": "sparse 32 s2",
+   "topology": "SC_3",
+   "circuit": "Rz on rows where possible",
+   "wires": 32,
+   "cx_layers": 48,
+   "errors": 8.432668133915174,
+   "depth_h": 66,
+   "two_qubit_h": 730,
+   "depth_w_h": 48.0506,
+   "depth_2q_h": 48,
+   "two_qubit_m_h": 730,
+   "single_h": 64,
+   "cx": 730
+  },
+  {
+   "case": "rhg 44 s0",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 44,
+   "cx_layers": 14,
+   "errors": 0.8802456256521066,
+   "depth_h": 63,
+   "two_qubit_h": 234,
+   "depth_w_h": 14.9545,
+   "depth_2q_h": 14,
+   "two_qubit_m_h": 234,
+   "single_h": 305,
+   "cx": 234
+  },
+  {
+   "case": "rhg 44 s0",
+   "topology": "SC_1",
+   "circuit": "Rz on rows where possible",
+   "wires": 44,
+   "cx_layers": 14,
+   "errors": 0.9829099485568562,
+   "depth_h": 65,
+   "two_qubit_h": 264,
+   "depth_w_h": 14.9545,
+   "depth_2q_h": 14,
+   "two_qubit_m_h": 264,
+   "single_h": 315,
+   "cx": 264
+  },
+  {
+   "case": "rhg 44 s0",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 44,
+   "cx_layers": 14,
+   "errors": 2.7226479113533393,
+   "depth_h": 22,
+   "two_qubit_h": 234,
+   "depth_w_h": 14.0506,
+   "depth_2q_h": 14,
+   "two_qubit_m_h": 234,
+   "single_h": 88,
+   "cx": 234
+  },
+  {
+   "case": "rhg 44 s0",
+   "topology": "SC_3",
+   "circuit": "Rz on rows where possible",
+   "wires": 44,
+   "cx_layers": 14,
+   "errors": 3.068433066512028,
+   "depth_h": 24,
+   "two_qubit_h": 264,
+   "depth_w_h": 14.0506,
+   "depth_2q_h": 14,
+   "two_qubit_m_h": 264,
+   "single_h": 88,
+   "cx": 264
+  },
+  {
+   "case": "rhg 90 s0",
+   "topology": "SC_1",
+   "circuit": "pipeline",
+   "wires": 90,
+   "cx_layers": 36,
+   "errors": 4.734682880486884,
+   "depth_h": 151,
+   "two_qubit_h": 1282,
+   "depth_w_h": 38.1212,
+   "depth_2q_h": 36,
+   "two_qubit_m_h": 1282,
+   "single_h": 1420,
+   "cx": 1282
+  },
+  {
+   "case": "rhg 90 s0",
+   "topology": "SC_1",
+   "circuit": "Rz on rows where possible",
+   "wires": 90,
+   "cx_layers": 36,
+   "errors": 5.258741738577881,
+   "depth_h": 154,
+   "two_qubit_h": 1429,
+   "depth_w_h": 38.1212,
+   "depth_2q_h": 36,
+   "two_qubit_m_h": 1429,
+   "single_h": 1529,
+   "cx": 1429
+  },
+  {
+   "case": "rhg 90 s0",
+   "topology": "SC_3",
+   "circuit": "pipeline",
+   "wires": 90,
+   "cx_layers": 36,
+   "errors": 14.828759867578293,
+   "depth_h": 50,
+   "two_qubit_h": 1282,
+   "depth_w_h": 36.0506,
+   "depth_2q_h": 36,
+   "two_qubit_m_h": 1282,
+   "single_h": 180,
+   "cx": 1282
+  },
+  {
+   "case": "rhg 90 s0",
+   "topology": "SC_3",
+   "circuit": "Rz on rows where possible",
+   "wires": 90,
+   "cx_layers": 36,
+   "errors": 16.52310712785587,
+   "depth_h": 50,
+   "two_qubit_h": 1429,
+   "depth_w_h": 36.0506,
+   "depth_2q_h": 36,
+   "two_qubit_m_h": 1429,
+   "single_h": 180,
+   "cx": 1429
+  }
+ ]
+}

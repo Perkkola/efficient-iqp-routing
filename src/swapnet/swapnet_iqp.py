@@ -40,7 +40,7 @@ import networkx as nx
 import numpy as np
 from qiskit import QuantumCircuit
 
-from benchmark.compile import compile_fully_connected, count_two_qubit, rebase_pass, to_pytket
+from benchmark.compile import compile_fully_connected, count_two_qubit, fully_connected_metrics, gate_metrics, rebase_pass, to_pytket, with_suffix
 from benchmark.interactions import iqp_circuit
 from benchmark.run_benchmark import RESULTS_DIR, SCALING_SIZES, load_results
 from benchmark.topologies import DEVICE_NAMES, REFERENCE_NAMES, Topology, get_topology
@@ -206,7 +206,6 @@ def compile_swapnet(n: int, topology: Topology, seed: int = 0) -> dict:
         assert topology.graph.has_edge(a, b), "path is not a path"
 
     natural = iqp_circuit("dense", n, seed)
-    fc = compile_fully_connected(to_pytket(natural), topology.gateset)
     fc_rr = compile_fully_connected(to_pytket(dense_round_robin_circuit(angles)), topology.gateset)
 
     qc, _ = dense_swap_network(angles, path, topology.num_qubits)
@@ -218,12 +217,10 @@ def compile_swapnet(n: int, topology: Topology, seed: int = 0) -> dict:
         n=n,
         seed=seed,
         router="swapnet",
-        depth_fc=fc.depth(),
+        **fully_connected_metrics(natural, topology),          # depth_fc, depth_w_fc, ... (both conventions)
         depth_fc_rr=fc_rr.depth(),
-        depth_h=routed.depth(),
-        two_qubit_fc=count_two_qubit(fc),
         two_qubit_fc_rr=count_two_qubit(fc_rr),
-        two_qubit_h=count_two_qubit(routed),
+        **with_suffix(gate_metrics(routed, topology), "h"),    # depth_h, depth_w_h, ...
         cx=3 * n * (n - 1) // 2,
         path=path,
     )
@@ -331,7 +328,7 @@ def main(argv: list[str] | None = None) -> None:
                     pk = base["pytket"].get((name, n))
                     sb = base["sabre"].get((name, n))
                     print(f"{name:8s} {n:3d} {rec['depth_fc']:5d} {rec['depth_fc_rr']:7d} {rec['depth_h']:9d} "
-                          f"{pk if pk is None else round(pk):>7} {sb if sb is None else round(sb):>7}  "
+                          f"{'-' if pk is None else round(pk):>7} {'-' if sb is None else round(sb):>7}  "
                           f"{rec['two_qubit_fc']:5d} {rec['two_qubit_h']:4d}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(records, indent=1))

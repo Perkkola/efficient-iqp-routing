@@ -1,0 +1,2858 @@
+[
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 5,
+  "cx": 153,
+  "depth_h": 70,
+  "two_qubit_h": 153,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 5,
+  "cx": 153,
+  "depth_h": 70,
+  "two_qubit_h": 153,
+  "chain_spread": [
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    8,
+    162
+   ],
+   [
+    8,
+    164
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    8,
+    168
+   ],
+   [
+    8,
+    169
+   ],
+   [
+    8,
+    170
+   ],
+   [
+    8,
+    171
+   ],
+   [
+    8,
+    171
+   ],
+   [
+    8,
+    175
+   ],
+   [
+    9,
+    186
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 7,
+  "late": 0,
+  "layers": 22,
+  "cx": 106,
+  "depth_h": 81,
+  "two_qubit_h": 106,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 6,
+  "late": 0,
+  "layers": 20,
+  "cx": 99,
+  "depth_h": 81,
+  "two_qubit_h": 99,
+  "chain_spread": [
+   [
+    20,
+    99
+   ],
+   [
+    20,
+    102
+   ],
+   [
+    20,
+    103
+   ],
+   [
+    20,
+    104
+   ],
+   [
+    20,
+    105
+   ],
+   [
+    20,
+    105
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    107
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    109
+   ],
+   [
+    20,
+    109
+   ],
+   [
+    20,
+    110
+   ],
+   [
+    20,
+    112
+   ],
+   [
+    22,
+    115
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_1",
+  "rounds": 5,
+  "late": 1,
+  "layers": 20,
+  "cx": 98,
+  "depth_h": 77,
+  "two_qubit_h": 98,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 5,
+  "cx": 153,
+  "depth_h": 29,
+  "two_qubit_h": 153,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 5,
+  "cx": 153,
+  "depth_h": 29,
+  "two_qubit_h": 153,
+  "chain_spread": [
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    7,
+    153
+   ],
+   [
+    8,
+    162
+   ],
+   [
+    8,
+    164
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    8,
+    168
+   ],
+   [
+    8,
+    169
+   ],
+   [
+    8,
+    170
+   ],
+   [
+    8,
+    171
+   ],
+   [
+    8,
+    171
+   ],
+   [
+    8,
+    175
+   ],
+   [
+    9,
+    186
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 7,
+  "late": 0,
+  "layers": 22,
+  "cx": 106,
+  "depth_h": 32,
+  "two_qubit_h": 106,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 6,
+  "late": 0,
+  "layers": 20,
+  "cx": 99,
+  "depth_h": 30,
+  "two_qubit_h": 99,
+  "chain_spread": [
+   [
+    20,
+    99
+   ],
+   [
+    20,
+    102
+   ],
+   [
+    20,
+    103
+   ],
+   [
+    20,
+    104
+   ],
+   [
+    20,
+    105
+   ],
+   [
+    20,
+    105
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    106
+   ],
+   [
+    20,
+    107
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    108
+   ],
+   [
+    20,
+    109
+   ],
+   [
+    20,
+    109
+   ],
+   [
+    20,
+    110
+   ],
+   [
+    20,
+    112
+   ],
+   [
+    22,
+    115
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 18,
+  "seed": 0,
+  "terms": 24,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_3",
+  "rounds": 5,
+  "late": 1,
+  "layers": 20,
+  "cx": 98,
+  "depth_h": 29,
+  "two_qubit_h": 98,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 13,
+  "cx": 790,
+  "depth_h": 145,
+  "two_qubit_h": 790,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 13,
+  "cx": 676,
+  "depth_h": 146,
+  "two_qubit_h": 676,
+  "chain_spread": [
+   [
+    15,
+    676
+   ],
+   [
+    15,
+    692
+   ],
+   [
+    15,
+    759
+   ],
+   [
+    15,
+    773
+   ],
+   [
+    15,
+    790
+   ],
+   [
+    16,
+    793
+   ],
+   [
+    16,
+    793
+   ],
+   [
+    16,
+    821
+   ],
+   [
+    16,
+    836
+   ],
+   [
+    17,
+    834
+   ],
+   [
+    17,
+    834
+   ],
+   [
+    17,
+    849
+   ],
+   [
+    17,
+    866
+   ],
+   [
+    17,
+    867
+   ],
+   [
+    17,
+    893
+   ],
+   [
+    17,
+    933
+   ],
+   [
+    18,
+    833
+   ],
+   [
+    18,
+    892
+   ],
+   [
+    18,
+    936
+   ],
+   [
+    18,
+    947
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 14,
+  "late": 0,
+  "layers": 49,
+  "cx": 564,
+  "depth_h": 182,
+  "two_qubit_h": 564,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 8,
+  "late": 0,
+  "layers": 37,
+  "cx": 339,
+  "depth_h": 134,
+  "two_qubit_h": 339,
+  "chain_spread": [
+   [
+    37,
+    339
+   ],
+   [
+    39,
+    368
+   ],
+   [
+    39,
+    370
+   ],
+   [
+    39,
+    380
+   ],
+   [
+    39,
+    383
+   ],
+   [
+    39,
+    385
+   ],
+   [
+    39,
+    392
+   ],
+   [
+    39,
+    397
+   ],
+   [
+    41,
+    380
+   ],
+   [
+    41,
+    386
+   ],
+   [
+    41,
+    401
+   ],
+   [
+    41,
+    407
+   ],
+   [
+    41,
+    412
+   ],
+   [
+    41,
+    414
+   ],
+   [
+    41,
+    429
+   ],
+   [
+    41,
+    433
+   ],
+   [
+    41,
+    441
+   ],
+   [
+    43,
+    461
+   ],
+   [
+    49,
+    534
+   ],
+   [
+    49,
+    550
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_1",
+  "rounds": 5,
+  "late": 10,
+  "layers": 35,
+  "cx": 275,
+  "depth_h": 128,
+  "two_qubit_h": 275,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 13,
+  "cx": 790,
+  "depth_h": 56,
+  "two_qubit_h": 790,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 13,
+  "cx": 676,
+  "depth_h": 57,
+  "two_qubit_h": 676,
+  "chain_spread": [
+   [
+    15,
+    676
+   ],
+   [
+    15,
+    692
+   ],
+   [
+    15,
+    759
+   ],
+   [
+    15,
+    773
+   ],
+   [
+    15,
+    790
+   ],
+   [
+    16,
+    793
+   ],
+   [
+    16,
+    793
+   ],
+   [
+    16,
+    821
+   ],
+   [
+    16,
+    836
+   ],
+   [
+    17,
+    834
+   ],
+   [
+    17,
+    834
+   ],
+   [
+    17,
+    849
+   ],
+   [
+    17,
+    866
+   ],
+   [
+    17,
+    867
+   ],
+   [
+    17,
+    893
+   ],
+   [
+    17,
+    933
+   ],
+   [
+    18,
+    833
+   ],
+   [
+    18,
+    892
+   ],
+   [
+    18,
+    936
+   ],
+   [
+    18,
+    947
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 14,
+  "late": 0,
+  "layers": 49,
+  "cx": 564,
+  "depth_h": 58,
+  "two_qubit_h": 562,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 8,
+  "late": 0,
+  "layers": 37,
+  "cx": 339,
+  "depth_h": 47,
+  "two_qubit_h": 337,
+  "chain_spread": [
+   [
+    37,
+    339
+   ],
+   [
+    39,
+    368
+   ],
+   [
+    39,
+    370
+   ],
+   [
+    39,
+    380
+   ],
+   [
+    39,
+    383
+   ],
+   [
+    39,
+    385
+   ],
+   [
+    39,
+    392
+   ],
+   [
+    39,
+    397
+   ],
+   [
+    41,
+    380
+   ],
+   [
+    41,
+    386
+   ],
+   [
+    41,
+    401
+   ],
+   [
+    41,
+    407
+   ],
+   [
+    41,
+    412
+   ],
+   [
+    41,
+    414
+   ],
+   [
+    41,
+    429
+   ],
+   [
+    41,
+    433
+   ],
+   [
+    41,
+    441
+   ],
+   [
+    43,
+    461
+   ],
+   [
+    49,
+    534
+   ],
+   [
+    49,
+    550
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 44,
+  "seed": 0,
+  "terms": 64,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_3",
+  "rounds": 5,
+  "late": 10,
+  "layers": 35,
+  "cx": 275,
+  "depth_h": 45,
+  "two_qubit_h": 275,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 33,
+  "cx": 4093,
+  "depth_h": 328,
+  "two_qubit_h": 4093,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 26,
+  "cx": 2995,
+  "depth_h": 265,
+  "two_qubit_h": 2995,
+  "chain_spread": [
+   [
+    28,
+    2995
+   ],
+   [
+    31,
+    3264
+   ],
+   [
+    32,
+    3564
+   ],
+   [
+    32,
+    3587
+   ],
+   [
+    33,
+    3633
+   ],
+   [
+    33,
+    3669
+   ],
+   [
+    35,
+    3892
+   ],
+   [
+    35,
+    3910
+   ],
+   [
+    35,
+    4093
+   ],
+   [
+    37,
+    4163
+   ],
+   [
+    37,
+    4227
+   ],
+   [
+    38,
+    4263
+   ],
+   [
+    39,
+    4253
+   ],
+   [
+    39,
+    4317
+   ],
+   [
+    39,
+    4509
+   ],
+   [
+    39,
+    4553
+   ],
+   [
+    40,
+    4484
+   ],
+   [
+    40,
+    4562
+   ],
+   [
+    43,
+    5148
+   ],
+   [
+    44,
+    4904
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 33,
+  "late": 0,
+  "layers": 110,
+  "cx": 2784,
+  "depth_h": 389,
+  "two_qubit_h": 2784,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 19,
+  "late": 0,
+  "layers": 82,
+  "cx": 1626,
+  "depth_h": 293,
+  "two_qubit_h": 1626,
+  "chain_spread": [
+   [
+    82,
+    1626
+   ],
+   [
+    84,
+    1704
+   ],
+   [
+    84,
+    1752
+   ],
+   [
+    86,
+    1747
+   ],
+   [
+    86,
+    1797
+   ],
+   [
+    96,
+    2218
+   ],
+   [
+    98,
+    2330
+   ],
+   [
+    100,
+    2398
+   ],
+   [
+    102,
+    2434
+   ],
+   [
+    110,
+    2670
+   ],
+   [
+    112,
+    2828
+   ],
+   [
+    112,
+    2863
+   ],
+   [
+    112,
+    2864
+   ],
+   [
+    114,
+    3031
+   ],
+   [
+    116,
+    3038
+   ],
+   [
+    118,
+    2953
+   ],
+   [
+    118,
+    2965
+   ],
+   [
+    118,
+    3122
+   ],
+   [
+    118,
+    3135
+   ],
+   [
+    120,
+    3234
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_1",
+  "rounds": 19,
+  "late": 0,
+  "layers": 82,
+  "cx": 1626,
+  "depth_h": 293,
+  "two_qubit_h": 1626,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 33,
+  "cx": 4093,
+  "depth_h": 119,
+  "two_qubit_h": 4093,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 26,
+  "cx": 2995,
+  "depth_h": 98,
+  "two_qubit_h": 2995,
+  "chain_spread": [
+   [
+    28,
+    2995
+   ],
+   [
+    31,
+    3264
+   ],
+   [
+    32,
+    3564
+   ],
+   [
+    32,
+    3587
+   ],
+   [
+    33,
+    3633
+   ],
+   [
+    33,
+    3669
+   ],
+   [
+    35,
+    3892
+   ],
+   [
+    35,
+    3910
+   ],
+   [
+    35,
+    4093
+   ],
+   [
+    37,
+    4163
+   ],
+   [
+    37,
+    4227
+   ],
+   [
+    38,
+    4263
+   ],
+   [
+    39,
+    4253
+   ],
+   [
+    39,
+    4317
+   ],
+   [
+    39,
+    4509
+   ],
+   [
+    39,
+    4553
+   ],
+   [
+    40,
+    4484
+   ],
+   [
+    40,
+    4562
+   ],
+   [
+    43,
+    5148
+   ],
+   [
+    44,
+    4904
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 33,
+  "late": 0,
+  "layers": 110,
+  "cx": 2784,
+  "depth_h": 123,
+  "two_qubit_h": 2784,
+  "chain_spread": null
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 19,
+  "late": 0,
+  "layers": 82,
+  "cx": 1626,
+  "depth_h": 93,
+  "two_qubit_h": 1626,
+  "chain_spread": [
+   [
+    82,
+    1626
+   ],
+   [
+    84,
+    1704
+   ],
+   [
+    84,
+    1752
+   ],
+   [
+    86,
+    1747
+   ],
+   [
+    86,
+    1797
+   ],
+   [
+    96,
+    2218
+   ],
+   [
+    98,
+    2330
+   ],
+   [
+    100,
+    2398
+   ],
+   [
+    102,
+    2434
+   ],
+   [
+    110,
+    2670
+   ],
+   [
+    112,
+    2828
+   ],
+   [
+    112,
+    2863
+   ],
+   [
+    112,
+    2864
+   ],
+   [
+    114,
+    3031
+   ],
+   [
+    116,
+    3038
+   ],
+   [
+    118,
+    2953
+   ],
+   [
+    118,
+    2965
+   ],
+   [
+    118,
+    3122
+   ],
+   [
+    118,
+    3135
+   ],
+   [
+    120,
+    3234
+   ]
+  ]
+ },
+ {
+  "pattern": "rhg",
+  "n": 90,
+  "seed": 0,
+  "terms": 144,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_3",
+  "rounds": 19,
+  "late": 0,
+  "layers": 82,
+  "cx": 1626,
+  "depth_h": 93,
+  "two_qubit_h": 1626,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 24,
+  "cx": 1111,
+  "depth_h": 258,
+  "two_qubit_h": 1111,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 24,
+  "cx": 1111,
+  "depth_h": 258,
+  "two_qubit_h": 1111,
+  "chain_spread": [
+   [
+    26,
+    1111
+   ],
+   [
+    26,
+    1134
+   ],
+   [
+    26,
+    1136
+   ],
+   [
+    26,
+    1137
+   ],
+   [
+    26,
+    1139
+   ],
+   [
+    26,
+    1140
+   ],
+   [
+    26,
+    1142
+   ],
+   [
+    26,
+    1142
+   ],
+   [
+    26,
+    1143
+   ],
+   [
+    26,
+    1143
+   ],
+   [
+    26,
+    1145
+   ],
+   [
+    26,
+    1147
+   ],
+   [
+    26,
+    1148
+   ],
+   [
+    26,
+    1148
+   ],
+   [
+    26,
+    1149
+   ],
+   [
+    26,
+    1158
+   ],
+   [
+    27,
+    1164
+   ],
+   [
+    27,
+    1168
+   ],
+   [
+    27,
+    1171
+   ],
+   [
+    27,
+    1199
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 772,
+  "depth_h": 231,
+  "two_qubit_h": 772,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 24,
+  "late": 0,
+  "layers": 63,
+  "cx": 750,
+  "depth_h": 219,
+  "two_qubit_h": 750,
+  "chain_spread": [
+   [
+    63,
+    750
+   ],
+   [
+    63,
+    750
+   ],
+   [
+    63,
+    753
+   ],
+   [
+    63,
+    757
+   ],
+   [
+    63,
+    758
+   ],
+   [
+    63,
+    759
+   ],
+   [
+    63,
+    759
+   ],
+   [
+    63,
+    762
+   ],
+   [
+    65,
+    768
+   ],
+   [
+    65,
+    770
+   ],
+   [
+    65,
+    772
+   ],
+   [
+    65,
+    774
+   ],
+   [
+    65,
+    779
+   ],
+   [
+    65,
+    780
+   ],
+   [
+    65,
+    783
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    789
+   ],
+   [
+    65,
+    790
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_1",
+  "rounds": 22,
+  "late": 6,
+  "layers": 63,
+  "cx": 723,
+  "depth_h": 225,
+  "two_qubit_h": 723,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 24,
+  "cx": 1111,
+  "depth_h": 103,
+  "two_qubit_h": 1111,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 24,
+  "cx": 1111,
+  "depth_h": 103,
+  "two_qubit_h": 1111,
+  "chain_spread": [
+   [
+    26,
+    1111
+   ],
+   [
+    26,
+    1134
+   ],
+   [
+    26,
+    1136
+   ],
+   [
+    26,
+    1137
+   ],
+   [
+    26,
+    1139
+   ],
+   [
+    26,
+    1140
+   ],
+   [
+    26,
+    1142
+   ],
+   [
+    26,
+    1142
+   ],
+   [
+    26,
+    1143
+   ],
+   [
+    26,
+    1143
+   ],
+   [
+    26,
+    1145
+   ],
+   [
+    26,
+    1147
+   ],
+   [
+    26,
+    1148
+   ],
+   [
+    26,
+    1148
+   ],
+   [
+    26,
+    1149
+   ],
+   [
+    26,
+    1158
+   ],
+   [
+    27,
+    1164
+   ],
+   [
+    27,
+    1168
+   ],
+   [
+    27,
+    1171
+   ],
+   [
+    27,
+    1199
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 772,
+  "depth_h": 93,
+  "two_qubit_h": 772,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 24,
+  "late": 0,
+  "layers": 63,
+  "cx": 750,
+  "depth_h": 89,
+  "two_qubit_h": 750,
+  "chain_spread": [
+   [
+    63,
+    750
+   ],
+   [
+    63,
+    750
+   ],
+   [
+    63,
+    753
+   ],
+   [
+    63,
+    757
+   ],
+   [
+    63,
+    758
+   ],
+   [
+    63,
+    759
+   ],
+   [
+    63,
+    759
+   ],
+   [
+    63,
+    762
+   ],
+   [
+    65,
+    768
+   ],
+   [
+    65,
+    770
+   ],
+   [
+    65,
+    772
+   ],
+   [
+    65,
+    774
+   ],
+   [
+    65,
+    779
+   ],
+   [
+    65,
+    780
+   ],
+   [
+    65,
+    783
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    789
+   ],
+   [
+    65,
+    790
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 0,
+  "terms": 178,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_3",
+  "rounds": 22,
+  "late": 6,
+  "layers": 63,
+  "cx": 723,
+  "depth_h": 84,
+  "two_qubit_h": 723,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 25,
+  "cx": 1180,
+  "depth_h": 272,
+  "two_qubit_h": 1180,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 24,
+  "cx": 1154,
+  "depth_h": 260,
+  "two_qubit_h": 1154,
+  "chain_spread": [
+   [
+    26,
+    1154
+   ],
+   [
+    27,
+    1179
+   ],
+   [
+    27,
+    1180
+   ],
+   [
+    27,
+    1181
+   ],
+   [
+    27,
+    1185
+   ],
+   [
+    27,
+    1187
+   ],
+   [
+    27,
+    1188
+   ],
+   [
+    27,
+    1189
+   ],
+   [
+    27,
+    1192
+   ],
+   [
+    27,
+    1192
+   ],
+   [
+    27,
+    1194
+   ],
+   [
+    27,
+    1200
+   ],
+   [
+    27,
+    1201
+   ],
+   [
+    28,
+    1216
+   ],
+   [
+    28,
+    1230
+   ],
+   [
+    28,
+    1237
+   ],
+   [
+    28,
+    1243
+   ],
+   [
+    28,
+    1243
+   ],
+   [
+    28,
+    1246
+   ],
+   [
+    28,
+    1246
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 26,
+  "late": 0,
+  "layers": 67,
+  "cx": 771,
+  "depth_h": 231,
+  "two_qubit_h": 771,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 778,
+  "depth_h": 231,
+  "two_qubit_h": 778,
+  "chain_spread": [
+   [
+    65,
+    778
+   ],
+   [
+    65,
+    784
+   ],
+   [
+    65,
+    790
+   ],
+   [
+    67,
+    803
+   ],
+   [
+    67,
+    804
+   ],
+   [
+    67,
+    809
+   ],
+   [
+    67,
+    811
+   ],
+   [
+    67,
+    813
+   ],
+   [
+    67,
+    815
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    818
+   ],
+   [
+    67,
+    819
+   ],
+   [
+    67,
+    823
+   ],
+   [
+    67,
+    824
+   ],
+   [
+    67,
+    824
+   ],
+   [
+    67,
+    825
+   ],
+   [
+    67,
+    828
+   ],
+   [
+    69,
+    838
+   ],
+   [
+    69,
+    841
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_1",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 778,
+  "depth_h": 231,
+  "two_qubit_h": 778,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 25,
+  "cx": 1180,
+  "depth_h": 111,
+  "two_qubit_h": 1180,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 24,
+  "cx": 1154,
+  "depth_h": 105,
+  "two_qubit_h": 1154,
+  "chain_spread": [
+   [
+    26,
+    1154
+   ],
+   [
+    27,
+    1179
+   ],
+   [
+    27,
+    1180
+   ],
+   [
+    27,
+    1181
+   ],
+   [
+    27,
+    1185
+   ],
+   [
+    27,
+    1187
+   ],
+   [
+    27,
+    1188
+   ],
+   [
+    27,
+    1189
+   ],
+   [
+    27,
+    1192
+   ],
+   [
+    27,
+    1192
+   ],
+   [
+    27,
+    1194
+   ],
+   [
+    27,
+    1200
+   ],
+   [
+    27,
+    1201
+   ],
+   [
+    28,
+    1216
+   ],
+   [
+    28,
+    1230
+   ],
+   [
+    28,
+    1237
+   ],
+   [
+    28,
+    1243
+   ],
+   [
+    28,
+    1243
+   ],
+   [
+    28,
+    1246
+   ],
+   [
+    28,
+    1246
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 26,
+  "late": 0,
+  "layers": 67,
+  "cx": 771,
+  "depth_h": 94,
+  "two_qubit_h": 769,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 778,
+  "depth_h": 93,
+  "two_qubit_h": 778,
+  "chain_spread": [
+   [
+    65,
+    778
+   ],
+   [
+    65,
+    784
+   ],
+   [
+    65,
+    790
+   ],
+   [
+    67,
+    803
+   ],
+   [
+    67,
+    804
+   ],
+   [
+    67,
+    809
+   ],
+   [
+    67,
+    811
+   ],
+   [
+    67,
+    813
+   ],
+   [
+    67,
+    815
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    818
+   ],
+   [
+    67,
+    819
+   ],
+   [
+    67,
+    823
+   ],
+   [
+    67,
+    824
+   ],
+   [
+    67,
+    824
+   ],
+   [
+    67,
+    825
+   ],
+   [
+    67,
+    828
+   ],
+   [
+    69,
+    838
+   ],
+   [
+    69,
+    841
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 1,
+  "terms": 210,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_3",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 778,
+  "depth_h": 93,
+  "two_qubit_h": 778,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 25,
+  "cx": 1168,
+  "depth_h": 268,
+  "two_qubit_h": 1168,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 24,
+  "cx": 1139,
+  "depth_h": 261,
+  "two_qubit_h": 1139,
+  "chain_spread": [
+   [
+    26,
+    1139
+   ],
+   [
+    26,
+    1146
+   ],
+   [
+    26,
+    1153
+   ],
+   [
+    27,
+    1168
+   ],
+   [
+    27,
+    1172
+   ],
+   [
+    27,
+    1182
+   ],
+   [
+    27,
+    1187
+   ],
+   [
+    27,
+    1191
+   ],
+   [
+    27,
+    1191
+   ],
+   [
+    27,
+    1191
+   ],
+   [
+    27,
+    1192
+   ],
+   [
+    27,
+    1195
+   ],
+   [
+    27,
+    1197
+   ],
+   [
+    27,
+    1197
+   ],
+   [
+    27,
+    1201
+   ],
+   [
+    28,
+    1214
+   ],
+   [
+    28,
+    1232
+   ],
+   [
+    28,
+    1233
+   ],
+   [
+    28,
+    1240
+   ],
+   [
+    28,
+    1241
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_1",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 782,
+  "depth_h": 235,
+  "two_qubit_h": 782,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_1",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 782,
+  "depth_h": 235,
+  "two_qubit_h": 782,
+  "chain_spread": [
+   [
+    65,
+    782
+   ],
+   [
+    65,
+    785
+   ],
+   [
+    65,
+    786
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    789
+   ],
+   [
+    65,
+    790
+   ],
+   [
+    65,
+    792
+   ],
+   [
+    67,
+    806
+   ],
+   [
+    67,
+    806
+   ],
+   [
+    67,
+    807
+   ],
+   [
+    67,
+    809
+   ],
+   [
+    67,
+    809
+   ],
+   [
+    67,
+    810
+   ],
+   [
+    67,
+    811
+   ],
+   [
+    67,
+    813
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    818
+   ],
+   [
+    67,
+    819
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_1",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 782,
+  "depth_h": 235,
+  "two_qubit_h": 782,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "swap",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 25,
+  "cx": 1168,
+  "depth_h": 107,
+  "two_qubit_h": 1168,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "swap",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 24,
+  "cx": 1139,
+  "depth_h": 106,
+  "two_qubit_h": 1139,
+  "chain_spread": [
+   [
+    26,
+    1139
+   ],
+   [
+    26,
+    1146
+   ],
+   [
+    26,
+    1153
+   ],
+   [
+    27,
+    1168
+   ],
+   [
+    27,
+    1172
+   ],
+   [
+    27,
+    1182
+   ],
+   [
+    27,
+    1187
+   ],
+   [
+    27,
+    1191
+   ],
+   [
+    27,
+    1191
+   ],
+   [
+    27,
+    1191
+   ],
+   [
+    27,
+    1192
+   ],
+   [
+    27,
+    1195
+   ],
+   [
+    27,
+    1197
+   ],
+   [
+    27,
+    1197
+   ],
+   [
+    27,
+    1201
+   ],
+   [
+    28,
+    1214
+   ],
+   [
+    28,
+    1232
+   ],
+   [
+    28,
+    1233
+   ],
+   [
+    28,
+    1240
+   ],
+   [
+    28,
+    1241
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "pair",
+  "labelling": "old",
+  "topology": "SC_3",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 782,
+  "depth_h": 92,
+  "two_qubit_h": 782,
+  "chain_spread": null
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "pair",
+  "labelling": "new",
+  "topology": "SC_3",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 782,
+  "depth_h": 92,
+  "two_qubit_h": 782,
+  "chain_spread": [
+   [
+    65,
+    782
+   ],
+   [
+    65,
+    785
+   ],
+   [
+    65,
+    786
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    788
+   ],
+   [
+    65,
+    789
+   ],
+   [
+    65,
+    790
+   ],
+   [
+    65,
+    792
+   ],
+   [
+    67,
+    806
+   ],
+   [
+    67,
+    806
+   ],
+   [
+    67,
+    807
+   ],
+   [
+    67,
+    809
+   ],
+   [
+    67,
+    809
+   ],
+   [
+    67,
+    810
+   ],
+   [
+    67,
+    811
+   ],
+   [
+    67,
+    813
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    816
+   ],
+   [
+    67,
+    818
+   ],
+   [
+    67,
+    819
+   ]
+  ]
+ },
+ {
+  "pattern": "sparse",
+  "n": 32,
+  "seed": 2,
+  "terms": 202,
+  "network": "pair",
+  "labelling": "new+ladders",
+  "topology": "SC_3",
+  "rounds": 25,
+  "late": 0,
+  "layers": 65,
+  "cx": 782,
+  "depth_h": 92,
+  "two_qubit_h": 782,
+  "chain_spread": null
+ }
+]

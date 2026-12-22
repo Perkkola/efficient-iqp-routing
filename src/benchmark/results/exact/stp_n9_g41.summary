@@ -1,0 +1,5 @@
+started Sat Dec  5 10:39:38 EET 2026 n=9 g=41 workers=3 D=6 pids=61886 61887 61888
+RESULT n=9 g=41: NONE, no schedule with 41 gates (Sun Dec  6 02:45:53 EET 2026)
+NONE: exhausted in 57958s, 237986945472 topologies, 1989602118200 states, max live 13048
+NONE: exhausted in 28739s, 134755876626 topologies, 937374021668 states, max live 11866
+NONE: exhausted in 26212s, 114145081231 topologies, 842169612732 states, max live 12952

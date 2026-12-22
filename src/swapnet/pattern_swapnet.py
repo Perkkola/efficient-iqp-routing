@@ -6,9 +6,11 @@ dense odd-even transposition network of `swapnet_iqp` brings every pair together
 once in n rounds; for a sparser pattern it is run under a labelling chosen so that
 every edge meets early, and stopped as soon as the last edge is covered:
 
-  * the labelling (logical qubit -> starting position) is found by simulated
-    annealing on the meeting-round table M of the network: the cost of a
-    labelling w is a soft maximum of M[w(a)][w(b)] over the edges (a, b);
+  * the labelling (logical qubit -> starting position) is found by the search of
+    `swapnet.labelling`: a threshold cost on the rounds in which the edges meet,
+    lowered one round at a time, best of many chains (`searched_network`); the
+    older soft-maximum annealing (`annealed_network`, `--softmax`) is kept for
+    comparison;
   * swaps on edges carry the ZZ (fused block, 3 CX), swaps on non-edges are bare
     (3 CX) and are dropped when neither qubit has an uncovered partner left;
   * edges adjacent at the start on the wrong parity, which round 1 would pull
@@ -20,6 +22,8 @@ Hadamard layer and is absorbed into the measurement wiring.
 
     uv run python -m swapnet.pattern_swapnet --verify
     uv run python -m swapnet.pattern_swapnet --patterns sparse rhg
+    uv run python -m swapnet.pattern_swapnet --patterns local --out src/benchmark/results/swapnet_local.json
+    uv run python -m swapnet.pattern_swapnet --softmax     # the older labelling -> results/swapnet_patterns_softmax.json
 """
 
 from __future__ import annotations
@@ -34,10 +38,12 @@ from pathlib import Path
 import numpy as np
 from qiskit import QuantumCircuit
 
-from benchmark.compile import compile_fully_connected, count_two_qubit, rebase_pass, to_pytket
+from multiprocessing import Pool
+
+from benchmark.compile import fully_connected_metrics, gate_metrics, rebase_pass, to_pytket, with_suffix
 from benchmark.interactions import RHG_SIZES, iqp_circuit
 from benchmark.run_benchmark import RESULTS_DIR, SCALING_SIZES, load_results
-from benchmark.topologies import DEVICE_NAMES, Topology, get_topology
+from benchmark.topologies import DEVICE_NAMES, REFERENCE_NAMES, Topology, get_topology
 from swapnet.swapnet_iqp import find_path, fused_block
 
 Pair = tuple[int, int]
@@ -258,10 +264,20 @@ def network_circuit(net: Network, angles: dict[Pair, float], path: list[int] | N
 
 
 def compile_network(net: Network, angles: dict[Pair, float], topology: Topology, path: list[int]) -> dict:
+    """Depth and gate counts in both conventions of `benchmark.compile.gate_metrics`."""
     qc = network_circuit(net, angles, path, topology.num_qubits)
     circ = to_pytket(qc)
     rebase_pass(topology.gateset).apply(circ)
-    return dict(depth_h=circ.depth(), two_qubit_h=count_two_qubit(circ))
+    return with_suffix(gate_metrics(circ, topology), "h")
+
+
+def searched_network(edges: list[Pair], n: int, seed: int = 0, chains: int = 20, iters: int | None = None,
+                     pool: Pool | None = None) -> Network:
+    """The network under the labelling of `swapnet.labelling.search` (threshold cost, best of `chains` chains)."""
+    from swapnet.labelling import search
+
+    lab, _, _ = search("swap", edges, n, seed, chains, iters, pool)
+    return odd_even_network(edges, n, lab)
 
 
 # --------------------------------------------------------------------------- verification
@@ -280,13 +296,13 @@ def _permutation_circuit(src: list[int], dst: list[int]) -> QuantumCircuit:
     return qc
 
 
-def verify(pattern: str = "sparse", n: int = 7, seed: int = 1) -> None:
+def verify(pattern: str = "sparse", n: int = 7, seed: int = 1, searched: bool = True) -> None:
     """n ≤ 8: full unitary check against P·D; larger n: output distribution check."""
     from qiskit.quantum_info import Operator, Statevector
 
     qc_ideal, edges = instance(pattern, n, seed)
     angles = pattern_angles(qc_ideal)
-    net = annealed_network(edges, n, seed, iters=5000)
+    net = searched_network(edges, n, seed, chains=6, iters=4000) if searched else annealed_network(edges, n, seed, iters=5000)
     covered = {tuple(sorted((op[2], op[3]))) for r in net.rounds for op in r if op[0] != "bare"}
     assert covered == set(edges), "covered edges differ"
     qc = network_circuit(net, angles, measure=False)
@@ -311,7 +327,8 @@ def verify(pattern: str = "sparse", n: int = 7, seed: int = 1) -> None:
         np.add.at(dist, relabelled, probs)
         assert np.allclose(dist, ideal), "output distribution differs"
         how = "output distribution matches"
-    print(f"verify {pattern} n={n}: {len(net.rounds)} rounds, {net.swaps} swaps: {how}")
+    print(f"verify {pattern} n={n} ({'searched' if searched else 'soft-maximum'} labelling): {len(net.rounds)} rounds, "
+          f"{net.swaps} swaps: {how}")
 
 
 # --------------------------------------------------------------------------- driver
@@ -332,63 +349,80 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--patterns", nargs="*", default=["sparse", "rhg"])
     ap.add_argument("--sizes", nargs="*", type=int, default=None)
-    ap.add_argument("--topologies", nargs="*", default=[t for t in DEVICE_NAMES if not t.startswith("FC")])
+    ap.add_argument("--topologies", nargs="*", default=[t for t in DEVICE_NAMES + REFERENCE_NAMES if not t.startswith("FC")],
+                    help="default: the superconducting devices and the reference chain, ring and ladder")
     ap.add_argument("--instances", type=int, default=3, help="instances per size for the sparse pattern")
-    ap.add_argument("--iters", type=int, default=200_000, help="annealing iterations")
-    ap.add_argument("--out", type=Path, default=RESULTS_DIR / "swapnet_patterns.json")
+    ap.add_argument("--chains", type=int, default=20, help="chains of the labelling search")
+    ap.add_argument("--iters", type=int, default=None,
+                    help="iterations of one anneal (default: 3000 per qubit, at most 100000; with --softmax 200000)")
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--softmax", action="store_true",
+                    help="the older soft-maximum labelling (default out: swapnet_patterns_softmax.json)")
+    ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--verify", action="store_true")
     args = ap.parse_args(argv)
     if args.verify:
-        verify("sparse", 7, 1)
-        verify("rhg", 18, 0)
+        for searched in (True, False):
+            verify("sparse", 7, 1, searched)
+            verify("sparse", 12, 2, searched)
+            verify("rhg", 18, 0, searched)
         return
+    out = args.out or RESULTS_DIR / ("swapnet_patterns_softmax.json" if args.softmax else "swapnet_patterns.json")
 
     records: list[dict] = []
     paths: dict[tuple[str, int], list[int] | None] = {}
-    for pattern in args.patterns:
-        sizes = args.sizes or (RHG_SIZES if pattern == "rhg" else SCALING_SIZES[pattern])
-        base = {r: baseline_means(r, pattern) for r in ("pytket", "sabre")}
-        instances = 1 if pattern == "rhg" else args.instances
-        print(f"\n{pattern}: depth D_H (mean over {instances} instance(s))")
-        print(f"{'topology':8s} {'n':>3s} {'D_FC':>5s} {'swapnet':>8s} {'pytket':>7s} {'sabre':>7s}  rounds swaps(bare)")
-        for n in sizes:
-            t0 = time.time()
-            nets = {}
-            for seed in range(instances):
-                qc, edges = instance(pattern, n, seed)
-                nets[seed] = (qc, annealed_network(edges, n, seed, args.iters))
-            for name in args.topologies:
-                topo = get_topology(name, n)
-                if not topo.fits(n):
+    with Pool(args.workers) as pool:
+        for pattern in args.patterns:
+            sizes = args.sizes or (RHG_SIZES if pattern == "rhg" else SCALING_SIZES[pattern])
+            base = {r: baseline_means(r, pattern) for r in ("pytket", "sabre")}
+            instances = args.instances if pattern == "sparse" else 1
+            print(f"\n{pattern}: depth D_H (mean over {instances} instance(s))")
+            print(f"{'topology':8s} {'n':>3s} {'D_FC':>5s} {'swapnet':>8s} {'weighted':>8s} {'pytket':>7s} {'sabre':>7s}  rounds swaps(bare)")
+            for n in sizes:
+                if pattern == "rhg" and n not in RHG_SIZES:
                     continue
-                if (name, n) not in paths:
-                    try:
-                        paths[(name, n)] = find_path(topo.graph, n, budget=300_000, max_starts=30)
-                    except RuntimeError:
-                        paths[(name, n)] = None
-                path = paths[(name, n)]
-                depths: list[int] = []
-                dfc: list[int] = []
-                for seed, (qc, net) in nets.items():
-                    angles = pattern_angles(qc)
-                    dfc.append(compile_fully_connected(to_pytket(qc), topo.gateset).depth())
-                    rec = dict(method="swapnet", topology=name, pattern=pattern, n=n, seed=seed, depth_fc=dfc[-1],
-                               rounds=len(net.rounds), swap_rounds=net.swap_rounds, swaps=net.swaps,
-                               bare_swaps=net.bare_swaps, cx=net.cx, path=path)
-                    if path is not None:
-                        rec.update(compile_network(net, angles, topo, path))
-                        depths.append(rec["depth_h"])
-                    records.append(rec)
-                pk, sb = base["pytket"].get((name, n)), base["sabre"].get((name, n))
-                ex = nets[0][1]
-                print(f"{name:8s} {n:3d} {np.mean(dfc):5.0f} {np.mean(depths) if depths else float('nan'):8.0f} "
-                      f"{pk if pk is None else round(pk):>7} {sb if sb is None else round(sb):>7}  "
-                      f"{len(ex.rounds):4d}  {ex.swaps}({ex.bare_swaps})"
-                      + ("" if path else "   (no path of this length in the device)"))
-            print(f"   [{time.time() - t0:.0f} s]")
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(records, indent=1))
-    print(f"\nwrote {len(records)} records to {args.out}")
+                t0 = time.time()
+                nets = {}
+                for seed in range(instances):
+                    qc, edges = instance(pattern, n, seed)
+                    nets[seed] = (qc, annealed_network(edges, n, seed, args.iters or 200_000) if args.softmax
+                                  else searched_network(edges, n, seed, args.chains, args.iters, pool))
+                for name in args.topologies:
+                    topo = get_topology(name, n)
+                    if not topo.fits(n):
+                        continue
+                    if (name, n) not in paths:
+                        try:
+                            paths[(name, n)] = find_path(topo.graph, n, budget=300_000, max_starts=30)
+                        except RuntimeError:
+                            paths[(name, n)] = None
+                    path = paths[(name, n)]
+                    depths: list[int] = []
+                    weighted: list[float] = []
+                    dfc: list[int] = []
+                    for seed, (qc, net) in nets.items():
+                        angles = pattern_angles(qc)
+                        rec = dict(method="swapnet", labelling="softmax" if args.softmax else "search", topology=name,
+                                   pattern=pattern, n=n, seed=seed, **fully_connected_metrics(qc, topo),
+                                   rounds=len(net.rounds), swap_rounds=net.swap_rounds, swaps=net.swaps,
+                                   bare_swaps=net.bare_swaps, cx=net.cx, path=path, order=list(net.labelling))
+                        dfc.append(rec["depth_fc"])
+                        if path is not None:
+                            rec.update(compile_network(net, angles, topo, path))
+                            depths.append(rec["depth_h"])
+                            weighted.append(rec["depth_w_h"])
+                        records.append(rec)
+                    pk, sb = base["pytket"].get((name, n)), base["sabre"].get((name, n))
+                    ex = nets[0][1]
+                    print(f"{name:8s} {n:3d} {np.mean(dfc):5.0f} {np.mean(depths) if depths else float('nan'):8.0f} "
+                          f"{np.mean(weighted) if weighted else float('nan'):8.1f} "
+                          f"{'-' if pk is None else round(pk):>7} {'-' if sb is None else round(sb):>7}  "
+                          f"{len(ex.rounds):4d}  {ex.swaps}({ex.bare_swaps})"
+                          + ("" if path else "   (no path of this length in the device)"), flush=True)
+                print(f"   [{time.time() - t0:.0f} s]", flush=True)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(json.dumps(records, indent=1))
+    print(f"\nwrote {len(records)} records to {out}")
 
 
 if __name__ == "__main__":

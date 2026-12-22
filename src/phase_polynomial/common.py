@@ -28,7 +28,7 @@ from qiskit.transpiler.passes.layout.vf2_layout import VF2LayoutStopReason
 from pytket import OpType
 from pytket.predicates import CompilationUnit
 
-from benchmark.compile import VF2_CALL_LIMIT, count_two_qubit, mapping_pass, rebase_pass, to_pytket
+from benchmark.compile import VF2_CALL_LIMIT, gate_metrics, mapping_pass, rebase_pass, to_pytket, with_suffix
 from benchmark.interactions import iqp_circuit
 from benchmark.topologies import Topology
 
@@ -114,11 +114,13 @@ def wires_used(ops: list[Op]) -> set[int]:
 
 def linear_part(ops: list[Op], layout: dict[int, int], n: int) -> np.ndarray:
     """Parity held by every wire at the end, as a matrix A[wire, logical] over F2,
-    given the initial layout wire -> logical variable (other wires start empty)."""
+    given the initial layout wire -> logical variable (other wires start empty).
+    A layout value may also be a tuple of logical variables: the wire then starts
+    with their parity (a network whose start is free, `swapnet.triangle_network`)."""
     width = 1 + max(list(layout) + list(wires_used(ops)))
     A = np.zeros((width, n), dtype=np.uint8)
     for w, q in layout.items():
-        A[w, q] = 1
+        A[w, list(q) if isinstance(q, tuple) else q] = 1
     for op in ops:
         if op[0] == "cx":
             A[op[2]] ^= A[op[1]]
@@ -289,8 +291,9 @@ def route_pytket(net: QuantumCircuit, topology: Topology) -> tuple[list[Op], dic
 
 
 def measure(ops: list[Op], layout: dict[int, int], topology: Topology, n: int) -> dict:
-    """Depth of H + network + H + measure after the baseline's pytket rebase."""
+    """H + network + H + measure after the baseline's pytket rebase, in both depth
+    conventions of `benchmark.compile.gate_metrics` (depth_h, depth_w_h, ...)."""
     qc = iqp_physical_circuit(ops, layout, topology.num_qubits, n)
     circ = to_pytket(qc)
     rebase_pass(topology.gateset).apply(circ)
-    return dict(depth_h=circ.depth(), two_qubit_h=count_two_qubit(circ), cx=cx_count(ops))
+    return dict(with_suffix(gate_metrics(circ, topology), "h"), cx=cx_count(ops))

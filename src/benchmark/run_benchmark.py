@@ -139,7 +139,8 @@ def run_experiment(experiment: str, instances: int | None = None, workers: int =
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("experiments", nargs="*", default=list(EXPERIMENTS), choices=list(EXPERIMENTS))
+    ap.add_argument("experiments", nargs="*", choices=list(EXPERIMENTS),
+                    help="default: all (a list default would be checked against the choices as one string)")
     ap.add_argument("--instances", type=int, default=None, help="instances per configuration (default: as in the paper)")
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 1))
     ap.add_argument("--topologies", nargs="*", default=None, choices=ALL_NAMES)
@@ -147,7 +148,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--sc4-iswap", action="store_true", help="use the literal {Rz, Rx, iSWAP} gate set for SC_4")
     ap.add_argument("--router", choices=ROUTERS, default="pytket", help="placement/routing backend")
     args = ap.parse_args(argv)
-    for experiment in args.experiments:
+    for experiment in args.experiments or list(EXPERIMENTS):
         run_experiment(experiment, args.instances, args.workers, args.topologies, args.patterns, args.sc4_iswap,
                        args.router)
 

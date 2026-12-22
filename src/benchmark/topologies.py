@@ -69,6 +69,27 @@ TWO_QUBIT_ERROR: dict[str, float] = {
     "SC_5": 4.6e-2,
 }
 
+# Single-qubit gate errors of the devices the models follow.  The paper does not use them;
+# they enter the error-weighted depth and the fidelity estimate (`compile.gate_metrics`).
+#   FC_1  Quantinuum Helios data sheet, typical single-qubit infidelity 3e-5
+#   FC_2  IonQ Forte, single-qubit randomized-benchmarking error about 0.02 %
+#   SC_1  Willow spec sheet (error-correction chip): 0.035 %, next to 0.33 % for CZ
+#   SC_2  Sycamore 2019, simultaneous operation: 0.16 %, next to 0.62 % two-qubit
+#   SC_3  ibm_washington, median SX error 2.87e-4 in the snapshot of arXiv:2308.01427
+#   SC_4  Ankaa-2, 99.86 % median single-qubit RB fidelity (8-qubit sublattice, arXiv:2410.05202)
+#   SC_5  generic proxy without a device: a tenth of its two-qubit error
+SINGLE_QUBIT_ERROR: dict[str, float] = {
+    "FC_1": 3.0e-5,
+    "FC_2": 2.0e-4,
+    "SC_1": 3.5e-4,
+    "SC_2": 1.6e-3,
+    "SC_3": 2.9e-4,
+    "SC_4": 1.4e-3,
+    "SC_5": 4.6e-3,
+}
+# Ratio single-qubit / two-qubit error assumed for the reference topologies, which have no device.
+REFERENCE_ERROR_RATIO = 0.1
+
 DEVICE_NAMES = ["FC_1", "FC_2", "SC_1", "SC_2", "SC_3", "SC_4", "SC_5"]
 REFERENCE_NAMES = ["FC", "SIM_L", "SIM_R", "SIM_D"]
 ALL_NAMES = DEVICE_NAMES + REFERENCE_NAMES
@@ -84,10 +105,19 @@ class Topology:
     two_qubit_error: float | None
     description: str
     fully_connected: bool = False
+    single_qubit_error: float | None = None
 
     @property
     def num_qubits(self) -> int:
         return self.graph.number_of_nodes()
+
+    @property
+    def error_ratio(self) -> float:
+        """Single-qubit error in units of the two-qubit error (the weight of a
+        single-qubit gate in the error-weighted depth)."""
+        if self.single_qubit_error is None or self.two_qubit_error is None:
+            return REFERENCE_ERROR_RATIO
+        return self.single_qubit_error / self.two_qubit_error
 
     @property
     def edges(self) -> list[tuple[int, int]]:
@@ -313,6 +343,7 @@ def get_topology(name: str, n: int | None = None, gateset: frozenset[str] | None
             two_qubit_error=TWO_QUBIT_ERROR[name],
             description=_DESCRIPTIONS[name],
             fully_connected=name.startswith("FC"),
+            single_qubit_error=SINGLE_QUBIT_ERROR[name],
         )
     if name in _REFERENCE_BUILDERS:
         if n is None:

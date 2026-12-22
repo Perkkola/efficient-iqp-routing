@@ -1,0 +1,6 @@
+started Fri Dec  4 20:30:14 EET 2026 n=9 W=10 workers=2 pids=38625 38626
+RESULT n=9 W=10: INCONCLUSIVE (timeout) (Sat Dec  5 08:30:20 EET 2026)
+n=9 W=10 depth=46 worker 0/2 prefix-depth 4 tt=2^25
+TIMEOUT after 43200s, 1920996474880 nodes, 1236405111520 tt hits, prefix 1
+n=9 W=10 depth=46 worker 1/2 prefix-depth 4 tt=2^25
+TIMEOUT after 43200s, 1983922569216 nodes, 1301167397463 tt hits, prefix 2

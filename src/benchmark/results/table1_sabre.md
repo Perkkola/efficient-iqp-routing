@@ -12,7 +12,7 @@ Compiled depth D_H (D_H/D_FC); 'paper' columns quote Table I of arXiv:2604.12635
 
 RHG n=127 on SC_3: D_FC=78, D_H=523 (6.7×); paper D_FC=54, D_H=1128 (20.9×).
 
-Operating points relative to D*(p_eff, k=2), c=1:
+Operating points relative to D*(p_eff, k=2), c=1 (paper convention):
   dense  n=32   FC_1: p_eff=7.90e-04 D_FC=66 D_H=66 (1.0x) D*=9920 margin=+9854 -> potentially hard
   dense  n=32   FC_2: p_eff=4.00e-03 D_FC=74 D_H=74 (1.0x) D*=1554 margin=+1480 -> potentially hard
   dense  n=32   SC_1: p_eff=3.30e-03 D_FC=495 D_H=2028 (4.1x) D*=1942 margin=-86 -> simulatable [crossed by routing]
